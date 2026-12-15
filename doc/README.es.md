@@ -1,4 +1,4 @@
-# Chess960v2
+# [![Chess960v2](images/banner.svg)](https://chess960v2.com/es)
 
 🌐 [English](../README.md) · [Русский](README.ru.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · **Español**
 
@@ -12,12 +12,12 @@ Stockfish 15.1 jugó con ambos bandos en las **960 × 960 = 921 600** combinac
 
 La posición n.º 386 ganó el campeonato al sumar 789,5 puntos con blancas y 644 con negras. Su reflejo, la posición n.º 764, quedó en segundo lugar. La posición n.º 737 terminó en el puesto 397, pero venció a la campeona con ambos colores.
 
-| Posición inicial | Orden de las piezas (a–h) | Puesto | Puntos de 1 920 |
-|---|---|---:|---:|
-| N.º 386 | `BQRBNNKR` | 1 | 1 433,5 |
-| N.º 764 | `RKNNBRQB` | 2 | 1 417,5 |
-| N.º 737 | `BBRKNNQR` | 397 | 988 |
-| N.º 519 (ajedrez clásico) | `RNBQKBNR` | 576 | 911,5 |
+| Posición inicial (a–h) | Puesto | Puntos de 1 920 |
+|:---:|---:|---:|
+| ![BQRBNNKR](../server/web/public/img/w/BQRBNNKR.png)<br>**N.º 386** · `BQRBNNKR` | 1 | 1 433,5 |
+| ![RKNNBRQB](../server/web/public/img/w/RKNNBRQB.png)<br>**N.º 764** · `RKNNBRQB` | 2 | 1 417,5 |
+| ![BBRKNNQR](../server/web/public/img/w/BBRKNNQR.png)<br>**N.º 737** · `BBRKNNQR` | 397 | 988 |
+| ![RNBQKBNR](../server/web/public/img/w/RNBQKBNR.png)<br>**N.º 519** · `RNBQKBNR` (ajedrez clásico) | 576 | 911,5 |
 
 ## Cómo ejecutar una partida
 
@@ -31,6 +31,23 @@ go run . -config config.sample.json -out sample.pgn BQRBNNKR bbrknnqr
 Las blancas juegan con la posición n.º 386 y las negras con la n.º 737. Para ambos bandos, escribe las piezas desde la columna a hasta la h. Usa mayúsculas para las blancas y minúsculas para las negras.
 
 Abre `sample.pgn` en un visor de partidas compatible con Chess960. La configuración de ejemplo solo concede 100 ms por jugada, por lo que el resultado puede diferir del de [la partida del primer campeonato](https://chess960v2.com/es/results/game/543746).
+
+## Explora Chess960v2
+
+<table>
+  <tr>
+    <th width="50%"><a href="https://chess960v2.com/es">Posiciones iniciales</a></th>
+    <th width="50%"><a href="https://chess960v2.com/es/standings960?champ=1">Clasificación final</a></th>
+  </tr>
+  <tr>
+    <td><img src="images/es/home.png" alt="Página de inicio con distintas posiciones iniciales para las blancas y las negras"></td>
+    <td><img src="images/es/standings.png" alt="Las diez mejores posiciones del primer campeonato, con la n.º 386 en cabeza"></td>
+  </tr>
+</table>
+
+En la [partida n.º 543746](https://chess960v2.com/es/results/game/543746), las negras hicieron el enroque corto `16...O-O` y las blancas respondieron con `17.O-O`. Stockfish 15.1 jugó con ambos bandos. La captura muestra el análisis de la posición con Stockfish 19 en el navegador.
+
+![Posición tras 17.O-O en la partida n.º 543746, lista de jugadas y análisis de Stockfish 19](images/es/analysis.png)
 
 ## Estructura del repositorio
 

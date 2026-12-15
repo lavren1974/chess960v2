@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="1600" height="400" viewBox="0 0 1600 400" role="img" aria-labelledby="title">
+  <title id="title">Chess960v2 — 960 × 960 = 921 600</title>
+  <defs>
+    <linearGradient id="felt" x2="1" y2=".5">
+      <stop stop-color="#14271f"/>
+      <stop offset="1" stop-color="#284734"/>
+    </linearGradient>
+    <pattern id="squares" width="200" height="200" patternUnits="userSpaceOnUse">
+      <path d="M0 0h100v100H0zM100 100h100v100H100z" fill="#effcd6"/>
+    </pattern>
+    <clipPath id="frame"><rect width="1600" height="400" rx="32"/></clipPath>
+    <g id="knight">
+      <path d="M28 279C28 140 71 57 166 48L156 10l54 36 17-34 12 62 50 77
+               q6 10-1 20l-22 25q-7 8-17 3l-54-28c-2 48 52 56 52 108Z"/>
+      <path d="M25 290h224l17 23v10H8v-10Z"/>
+    </g>
+    <g id="detail">
+      <path d="M52 279C52 170 84 84 170 62 103 95 87 182 96 279Z"/>
+      <path d="M187 98l33-3-7 15-14-1ZM267 153l9 7-6 8-8-7Z"/>
+      <path d="M194 171l-34-18c0 21 14 42 46 53Z"/>
+    </g>
+  </defs>
+  <g clip-path="url(#frame)">
+    <rect width="1600" height="400" fill="url(#felt)"/>
+    <path fill="#39634d" d="M900 0h700v400H900z"/>
+    <path fill="#a5c487" d="M1200 0h400v400h-400z"/>
+    <path fill="url(#squares)" opacity=".095" d="M800 0h800v400H800z"/>
+    <path fill="url(#squares)" opacity=".036" d="M600 0h200v400H600z"/>
+    <circle cx="1200" cy="200" r="333" fill="none" stroke="#e6f1cc" stroke-opacity=".47" stroke-width="2"/>
+    <g transform="translate(886 30)">
+      <use xlink:href="#knight" fill="#f2f3df"/>
+      <use xlink:href="#detail" fill="#325743"/>
+    </g>
+    <g transform="translate(1514 30) scale(-1 1)">
+      <use xlink:href="#knight" fill="#14271f"/>
+      <use xlink:href="#detail" fill="#accb91"/>
+    </g>
+    <g transform="translate(78 104) scale(3.5)">
+      <rect width="32" height="32" rx="8" fill="#c5e4a1"/>
+      <path d="M9 25h15M11 21h11l-1-6 3-3-5-7-4 2-5 7 5 1-4 6Z"
+            stroke="#1b3326" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+      <circle cx="18" cy="10" r="1" fill="#1b3326"/>
+    </g>
+    <g font-family="Arial, Helvetica, sans-serif" fill="#f6f7ed">
+      <text x="214" y="199" font-size="118" font-weight="700" letter-spacing="-6">chess960<tspan fill="#c5e4a1" font-weight="400">v2</tspan></text>
+      <text x="79" y="300" font-size="55" font-weight="600" letter-spacing="2">960 <tspan fill="#95b697">×</tspan> 960 <tspan fill="#95b697">=</tspan> <tspan fill="#c5e4a1">921&#8239;600</tspan></text>
+    </g>
+  </g>
+</svg>

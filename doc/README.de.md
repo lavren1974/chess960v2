@@ -1,4 +1,4 @@
-# Chess960v2
+# [![Chess960v2](images/banner.svg)](https://chess960v2.com/de)
 
 🌐 [English](../README.md) · [Русский](README.ru.md) · **Deutsch** · [Français](README.fr.md) · [Español](README.es.md)
 
@@ -12,12 +12,12 @@ Stockfish 15.1 spielte bei allen **960 × 960 = 921.600** Kombinationen von Star
 
 Aufstellung Nr. 386 gewann die Meisterschaft mit 789,5 Punkten als Weiß und 644 Punkten als Schwarz. Ihr Spiegelbild, Nr. 764, belegte den zweiten Platz. Aufstellung Nr. 737 landete auf Platz 397, besiegte die Siegerin aber mit beiden Farben.
 
-| Startaufstellung | Grundreihe (a bis h) | Platz | Punkte von 1.920 |
-|---|---|---:|---:|
-| Nr. 386 | `BQRBNNKR` | 1 | 1.433,5 |
-| Nr. 764 | `RKNNBRQB` | 2 | 1.417,5 |
-| Nr. 737 | `BBRKNNQR` | 397 | 988 |
-| Nr. 519 (klassisches Schach) | `RNBQKBNR` | 576 | 911,5 |
+| Aufstellung (a–h) | Platz | Punkte von 1.920 |
+|:---:|---:|---:|
+| ![BQRBNNKR](../server/web/public/img/w/BQRBNNKR.png)<br>**Nr. 386** · `BQRBNNKR` | 1 | 1.433,5 |
+| ![RKNNBRQB](../server/web/public/img/w/RKNNBRQB.png)<br>**Nr. 764** · `RKNNBRQB` | 2 | 1.417,5 |
+| ![BBRKNNQR](../server/web/public/img/w/BBRKNNQR.png)<br>**Nr. 737** · `BBRKNNQR` | 397 | 988 |
+| ![RNBQKBNR](../server/web/public/img/w/RNBQKBNR.png)<br>**Nr. 519** · `RNBQKBNR` (klassisches Schach) | 576 | 911,5 |
 
 ## Eine einzelne Partie spielen lassen
 
@@ -31,6 +31,23 @@ go run . -config config.sample.json -out sample.pgn BQRBNNKR bbrknnqr
 Weiß spielt mit Aufstellung Nr. 386, Schwarz mit Nr. 737. Gib die Figuren beider Grundreihen von der a-Linie bis zur h-Linie an. Verwende Großbuchstaben für Weiß und Kleinbuchstaben für Schwarz.
 
 Öffne `sample.pgn` in einem PGN-Programm, das Chess960 unterstützt. Die Beispielkonfiguration sieht nur 100 ms pro Zug vor. Das Ergebnis kann daher von dem der [Partie aus der ersten Meisterschaft](https://chess960v2.com/de/results/game/543746) abweichen.
+
+## Chess960v2 entdecken
+
+<table>
+  <tr>
+    <th width="50%"><a href="https://chess960v2.com/de">Startaufstellungen</a></th>
+    <th width="50%"><a href="https://chess960v2.com/de/standings960?champ=1">Abschlusstabelle</a></th>
+  </tr>
+  <tr>
+    <td><img src="images/de/home.png" alt="Startseite mit unterschiedlichen Aufstellungen für Weiß und Schwarz"></td>
+    <td><img src="images/de/standings.png" alt="Die zehn besten Aufstellungen der ersten Meisterschaft mit Nr. 386 auf Platz eins"></td>
+  </tr>
+</table>
+
+In [Partie Nr. 543746](https://chess960v2.com/de/results/game/543746) rochierte Schwarz mit `16...O-O` kurz. Weiß antwortete ebenfalls mit der kurzen Rochade `17.O-O`. Stockfish 15.1 spielte beide Seiten. Der Screenshot zeigt, wie Stockfish 19 die Stellung im Browser analysiert.
+
+![Stellung nach 17.O-O in Partie Nr. 543746 mit Zugliste und Analyse von Stockfish 19](images/de/analysis.png)
 
 ## Aufbau des Repositorys
 

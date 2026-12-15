@@ -1,4 +1,4 @@
-# Chess960v2
+# [![Chess960v2](images/banner.svg)](https://chess960v2.com/fr)
 
 🌐 [English](../README.md) · [Русский](README.ru.md) · [Deutsch](README.de.md) · **Français** · [Español](README.es.md)
 
@@ -12,12 +12,12 @@ Stockfish 15.1 a joué les deux camps pour chacune des **960 × 960 = 921 600*
 
 La position n° 386 a remporté le championnat en marquant 789,5 points avec les Blancs et 644 avec les Noirs. Son image miroir, la position n° 764, a pris la deuxième place. La position n° 737 a terminé 397ᵉ, mais elle a battu la championne avec les deux couleurs.
 
-| Position de départ | Pièces de la colonne a à la colonne h | Rang | Points sur 1 920 |
-|---|---|---:|---:|
-| N° 386 | `BQRBNNKR` | 1 | 1 433,5 |
-| N° 764 | `RKNNBRQB` | 2 | 1 417,5 |
-| N° 737 | `BBRKNNQR` | 397 | 988 |
-| N° 519 (échecs classiques) | `RNBQKBNR` | 576 | 911,5 |
+| Position de départ (a–h) | Rang | Points sur 1 920 |
+|:---:|---:|---:|
+| ![BQRBNNKR](../server/web/public/img/w/BQRBNNKR.png)<br>**N° 386** · `BQRBNNKR` | 1 | 1 433,5 |
+| ![RKNNBRQB](../server/web/public/img/w/RKNNBRQB.png)<br>**N° 764** · `RKNNBRQB` | 2 | 1 417,5 |
+| ![BBRKNNQR](../server/web/public/img/w/BBRKNNQR.png)<br>**N° 737** · `BBRKNNQR` | 397 | 988 |
+| ![RNBQKBNR](../server/web/public/img/w/RNBQKBNR.png)<br>**N° 519** · `RNBQKBNR` (échecs classiques) | 576 | 911,5 |
 
 ## Lancer une seule partie
 
@@ -31,6 +31,23 @@ go run . -config config.sample.json -out sample.pgn BQRBNNKR bbrknnqr
 Les Blancs jouent avec la position n° 386 et les Noirs avec la position n° 737. Pour les deux camps, indiquez les pièces de la colonne a à la colonne h, en majuscules pour les Blancs et en minuscules pour les Noirs.
 
 Ouvrez `sample.pgn` dans un lecteur de fichiers PGN compatible avec le Chess960. La configuration fournie n’accorde que 100 ms par coup. Le résultat peut donc différer de celui de [la partie du premier championnat](https://chess960v2.com/fr/results/game/543746).
+
+## Découvrir Chess960v2
+
+<table>
+  <tr>
+    <th width="50%"><a href="https://chess960v2.com/fr">Positions de départ</a></th>
+    <th width="50%"><a href="https://chess960v2.com/fr/standings960?champ=1">Classement final</a></th>
+  </tr>
+  <tr>
+    <td><img src="images/fr/home.png" alt="Page d’accueil avec des positions de départ différentes pour les Blancs et les Noirs"></td>
+    <td><img src="images/fr/standings.png" alt="Les dix premières positions du championnat, avec la n° 386 en tête"></td>
+  </tr>
+</table>
+
+Dans la [partie n° 543746](https://chess960v2.com/fr/results/game/543746), les Noirs ont fait le petit roque `16...O-O` et les Blancs ont répondu par `17.O-O`. Stockfish 15.1 jouait les deux camps. La capture montre l’analyse de la position par Stockfish 19 dans le navigateur.
+
+![Position après 17.O-O dans la partie n° 543746, liste des coups et analyse de Stockfish 19](images/fr/analysis.png)
 
 ## Structure du dépôt
 

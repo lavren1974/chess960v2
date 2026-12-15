@@ -1,4 +1,4 @@
-# Chess960v2
+# [![Chess960v2](doc/images/banner.svg)](https://chess960v2.com/en)
 
 🌐 **English** · [Русский](doc/README.ru.md) · [Deutsch](doc/README.de.md) · [Français](doc/README.fr.md) · [Español](doc/README.es.md)
 
@@ -12,12 +12,12 @@ Stockfish 15.1 played both sides in all **960 × 960 = 921,600** combinations of
 
 Position #386 won the championship with 789.5 points as White and 644 as Black. Its mirror image, #764, finished second. Position #737 finished 397th but beat the champion with both colors.
 
-| Starting position | Back rank (a to h) | Place | Points out of 1,920 |
-|---|---|---:|---:|
-| #386 | `BQRBNNKR` | 1 | 1,433.5 |
-| #764 | `RKNNBRQB` | 2 | 1,417.5 |
-| #737 | `BBRKNNQR` | 397 | 988 |
-| #519 (standard chess) | `RNBQKBNR` | 576 | 911.5 |
+| Starting position (a–h) | Place | Points out of 1,920 |
+|:---:|---:|---:|
+| ![BQRBNNKR](server/web/public/img/w/BQRBNNKR.png)<br>**#386** · `BQRBNNKR` | 1 | 1,433.5 |
+| ![RKNNBRQB](server/web/public/img/w/RKNNBRQB.png)<br>**#764** · `RKNNBRQB` | 2 | 1,417.5 |
+| ![BBRKNNQR](server/web/public/img/w/BBRKNNQR.png)<br>**#737** · `BBRKNNQR` | 397 | 988 |
+| ![RNBQKBNR](server/web/public/img/w/RNBQKBNR.png)<br>**#519** · `RNBQKBNR` (standard chess) | 576 | 911.5 |
 
 ## Run a single game
 
@@ -31,6 +31,23 @@ go run . -config config.sample.json -out sample.pgn BQRBNNKR bbrknnqr
 White plays #386 and Black plays #737. Enter both back ranks from the a-file to the h-file, using uppercase letters for White and lowercase for Black.
 
 Open `sample.pgn` in a viewer that supports Chess960. The sample configuration allows just 100 ms per move, so the result may differ from [the game in the first championship](https://chess960v2.com/en/results/game/543746).
+
+## Explore Chess960v2
+
+<table>
+  <tr>
+    <th width="50%"><a href="https://chess960v2.com/en">Starting positions</a></th>
+    <th width="50%"><a href="https://chess960v2.com/en/standings960?champ=1">Championship standings</a></th>
+  </tr>
+  <tr>
+    <td><img src="doc/images/en/home.png" alt="Home page with different starting positions for White and Black"></td>
+    <td><img src="doc/images/en/standings.png" alt="Top ten starting positions in the first championship, led by #386"></td>
+  </tr>
+</table>
+
+In [game #543746](https://chess960v2.com/en/results/game/543746), Black castled with `16...O-O` and White replied `17.O-O`. Stockfish 15.1 played both sides. The board below shows Stockfish 19 analyzing the position in the browser.
+
+![Position after 17.O-O in game #543746, with the move list and Stockfish 19 analysis](doc/images/en/analysis.png)
 
 ## Repository layout
 
