@@ -101,3 +101,26 @@ Der SHA-256-Wert der **unkomprimierten endgültigen PGN-Datei** (1.201.588.339 B
 ## 7. Aussagekraft der Ergebnisse
 
 Jede Aufstellung spielte mit beiden Farben gegen dasselbe vollständige Feld. Für jede geordnete Paarung liegt nur eine Beobachtung vor. Die Punktzahl beschreibt das Abschneiden mit dieser Engine und Bedenkzeit. Sie beweist weder einen erzwungenen Gewinn noch sagt sie die Rangfolge in einem Turnier mit Menschen voraus.
+
+## 8. Daten herunterladen und prüfen
+
+Öffnen Sie unter [GitHub Releases](https://github.com/lavren1974/chess960v2/releases) die Version **v1.0.0** und klappen Sie **Assets** auf. Die Turnierdaten sind getrennt vom Quellcode verfügbar. Laden Sie die gewünschte Datei oder zur Prüfung alle sechs Dateien herunter.
+
+| Datei | Inhalt |
+|---|---|
+| `chess960v2-season-1-pgn.zip` | Entpacken Sie `chess960v2-season-1.pgn`. Verwenden Sie ein Chess960-Programm, das die `FEN` jeder Partie ausliest. Weiß und Schwarz können unterschiedliche Aufstellungen haben. |
+| `chess960v2-season-1-standings.csv` | Alle 960 Aufstellungen nach Gesamtrang. Die Summe aus `white_points` und `black_points` ergibt `points`. |
+| `chess960v2-season-1-statistics.csv` | Erst 960 Einträge für Weiß, dann 960 für Schwarz. Rang sowie anfängliche und abschließende Elo-Zahl gelten jeweils für eine Farbe. |
+| `chess960v2-season-1-games.csv.gz` | Mit gzip komprimierter Index in PGN-Reihenfolge. Er enthält Runde, beide Aufstellungsnummern, Ergebnis, Beendigungsgrund, Anzahl der Halbzüge und Reihenfolge der Elo-Berechnung. |
+| `METHODOLOGY.md` | Englische Fassung dieser Beschreibung mit Links zum Quellcode der Version. |
+| `SHA256SUMS` | SHA-256-Prüfsummen der fünf Dateien vor dem Entpacken. |
+
+Die CSV-Dateien verwenden UTF-8, Kommas als Trennzeichen und den Dezimalpunkt. Importieren Sie `result` als Text, damit `1-0`, `0-1` und `1/2-1/2` erhalten bleiben. `position_id` reicht von 1 bis 960 und `scharnagl_index` von 0 bis 959. Lesen Sie `back_rank` von a bis h. `score_pct` entspricht 100 × Punkte / Partien.
+
+Im Index entspricht `match_id` der Partienummer auf der Website und der laufenden Nummer in der PGN-Datei, beginnend mit 1. In [Partie 543746](https://chess960v2.com/de/results/game/543746) traf `w-386` auf `b-737`. Für die Elo-Berechnung sortieren Sie die Zeilen numerisch aufsteigend nach `elo_order` und wenden die Formel aus Abschnitt 5 an.
+
+Führen Sie das [Prüfskript](verify-season-1.py) mit Python ab Version 3.11 im Stammverzeichnis des Repositorys aus. Ersetzen Sie `PATH_TO_ASSETS` durch den Ordner mit allen sechs Originaldateien. Das Skript prüft die Prüfsummen und berechnet aus dem Index Ranglisten, Feinwertungen und Elo-Zahlen. Es benötigt weder Datenbank noch Engine.
+
+```sh
+python doc/verify-season-1.py "PATH_TO_ASSETS"
+```

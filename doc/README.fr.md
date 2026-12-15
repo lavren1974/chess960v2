@@ -20,6 +20,8 @@ La position n° 386 a remporté le championnat en marquant 789,5 points avec l
 | ![BBRKNNQR](../server/web/public/img/w/BBRKNNQR.png)<br>**N° 737** · `BBRKNNQR` | 397 | 988 |
 | ![RNBQKBNR](../server/web/public/img/w/RNBQKBNR.png)<br>**N° 519** · `RNBQKBNR` (échecs classiques) | 576 | 911,5 |
 
+**[Télécharger les données du premier championnat](https://github.com/lavren1974/chess960v2/releases)** · Les 921 600 parties au format PGN, les classements et les scores Elo au format CSV · `v1.0.0`
+
 ## Lancer une seule partie
 
 Vous pouvez lancer une partie sans base de données. Installez Go 1.26 ou une version ultérieure et [Stockfish](https://stockfishchess.org/download/). L’exemple suppose que la commande `stockfish` est accessible via le `PATH`. Vous pouvez aussi créer une copie locale du [fichier de configuration fourni](../server/game/config.sample.json), indiquer le chemin de l’exécutable du moteur UCI dans le champ `engine` et passer le chemin de cette copie à l’option `-config`.

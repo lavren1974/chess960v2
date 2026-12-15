@@ -20,6 +20,8 @@ Position #386 won the championship with 789.5 points as White and 644 as Black. 
 | ![BBRKNNQR](server/web/public/img/w/BBRKNNQR.png)<br>**#737** · `BBRKNNQR` | 397 | 988 |
 | ![RNBQKBNR](server/web/public/img/w/RNBQKBNR.png)<br>**#519** · `RNBQKBNR` (standard chess) | 576 | 911.5 |
 
+**[Season 1 downloads](https://github.com/lavren1974/chess960v2/releases)** · All 921,600 games (PGN), standings and Elo data (CSV) · `v1.0.0`
+
 ## Run a single game
 
 You can run a game without a database. Install Go 1.26 or later and [Stockfish](https://stockfishchess.org/download/). The example assumes that `stockfish` is on your `PATH`. You can also set `engine` to the path of the UCI engine in a local copy of the [sample configuration](server/game/config.sample.json) and pass that file to `-config`.

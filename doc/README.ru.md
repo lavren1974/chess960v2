@@ -20,6 +20,8 @@ Stockfish 15.1 играл за обе стороны во всех **960 × 960 
 | ![BBRKNNQR](../server/web/public/img/w/BBRKNNQR.png)<br>**№ 737** · `BBRKNNQR` | 397 | 988 |
 | ![RNBQKBNR](../server/web/public/img/w/RNBQKBNR.png)<br>**№ 519** · `RNBQKBNR` (классические шахматы) | 576 | 911,5 |
 
+**[Скачать данные первого чемпионата](https://github.com/lavren1974/chess960v2/releases)** · Все 921 600 партий в PGN, таблицы и рейтинги Эло в CSV · `v1.0.0`
+
 ## Как разыграть одну партию
 
 Для одной партии база данных не нужна. Установите Go 1.26 или новее и [Stockfish](https://stockfishchess.org/download/). Пример предполагает, что команда `stockfish` доступна через `PATH`. Можно также создать локальную копию [образца конфигурации](../server/game/config.sample.json), указать в поле `engine` путь к исполняемому файлу UCI-движка и передать путь к этой копии через параметр `-config`.

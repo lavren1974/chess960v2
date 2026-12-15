@@ -20,6 +20,8 @@ La posición n.º 386 ganó el campeonato al sumar 789,5 puntos con blancas y 
 | ![BBRKNNQR](../server/web/public/img/w/BBRKNNQR.png)<br>**N.º 737** · `BBRKNNQR` | 397 | 988 |
 | ![RNBQKBNR](../server/web/public/img/w/RNBQKBNR.png)<br>**N.º 519** · `RNBQKBNR` (ajedrez clásico) | 576 | 911,5 |
 
+**[Descargar los datos del primer campeonato](https://github.com/lavren1974/chess960v2/releases)** · Las 921 600 partidas en PGN, las clasificaciones y las puntuaciones Elo en CSV · `v1.0.0`
+
 ## Cómo ejecutar una partida
 
 Puedes ejecutar una partida sin base de datos. Instala Go 1.26 o una versión posterior y [Stockfish](https://stockfishchess.org/download/). En este ejemplo se da por hecho que el comando `stockfish` está disponible en `PATH`. También puedes crear una copia local del [archivo de configuración de ejemplo](../server/game/config.sample.json), indicar la ruta del ejecutable del motor UCI en el campo `engine` y pasar la ruta de esa copia a la opción `-config`.

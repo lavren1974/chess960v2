@@ -20,6 +20,8 @@ Aufstellung Nr. 386 gewann die Meisterschaft mit 789,5 Punkten als Weiß und 644
 | ![BBRKNNQR](../server/web/public/img/w/BBRKNNQR.png)<br>**Nr. 737** · `BBRKNNQR` | 397 | 988 |
 | ![RNBQKBNR](../server/web/public/img/w/RNBQKBNR.png)<br>**Nr. 519** · `RNBQKBNR` (klassisches Schach) | 576 | 911,5 |
 
+**[Daten der ersten Meisterschaft herunterladen](https://github.com/lavren1974/chess960v2/releases)** · Alle 921.600 Partien im PGN-Format, Tabellen und Elo-Zahlen als CSV · `v1.0.0`
+
 ## Eine einzelne Partie spielen lassen
 
 Für eine einzelne Partie brauchst du keine Datenbank. Installiere Go 1.26 oder neuer und [Stockfish](https://stockfishchess.org/download/). Das Beispiel setzt voraus, dass `stockfish` über `PATH` aufrufbar ist. Alternativ kannst du in einer lokalen Kopie der [Beispielkonfiguration](../server/game/config.sample.json) unter `engine` den Pfad zur ausführbaren Datei der UCI-Engine eintragen und die Kopie mit `-config` angeben.

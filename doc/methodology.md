@@ -101,3 +101,26 @@ The SHA-256 of the **uncompressed final PGN** (1,201,588,339 bytes) is `f5f4b24a
 ## 7. What the results mean
 
 Every position faced the same complete field in both colors. Each ordered pairing has only one observation. A higher score describes performance under this engine and time control. It cannot establish a forced win or tell us how human players would rank the same positions.
+
+## 8. Download and check the data
+
+In [GitHub Releases](https://github.com/lavren1974/chess960v2/releases), open **v1.0.0** and expand **Assets**. The tournament files are separate from the source code. Pick the file you need or download all six for verification.
+
+| File | Contents |
+|---|---|
+| `chess960v2-season-1-pgn.zip` | Extract `chess960v2-season-1.pgn`. Use a Chess960 viewer that reads each game's `FEN`. The two sides can have different setups. |
+| `chess960v2-season-1-standings.csv` | 960 positions in overall finishing order. `white_points` and `black_points` add up to `points`. |
+| `chess960v2-season-1-statistics.csv` | 960 White entries followed by 960 Black entries, ranked separately. Each has its own initial and final Elo. |
+| `chess960v2-season-1-games.csv.gz` | A gzip-compressed index in PGN order. Each row gives the round, both position numbers, result, termination, ply count and rating order. |
+| `METHODOLOGY.md` | English copy of this guide with links to the tagged source. |
+| `SHA256SUMS` | SHA-256 checksums of the five files above, before extraction. |
+
+The CSV files use UTF-8, commas and a decimal point. Import `result` as text to preserve `1-0`, `0-1` and `1/2-1/2`. The field `position_id` runs from 1 to 960, `scharnagl_index` from 0 to 959. Read `back_rank` from a to h. The field `score_pct` is 100 × points / games.
+
+In the index, `match_id` is both the website game number and the one-based game number in the PGN. For example, [game 543746](https://chess960v2.com/en/results/game/543746) is `w-386` against `b-737`. To reproduce Elo, sort numerically by `elo_order` ascending before applying the formula in section 5.
+
+With Python 3.11 or newer, run the [verification script](verify-season-1.py) from the repository root. Replace `PATH_TO_ASSETS` with the folder containing all six original files. It checks the hashes and recomputes the standings, tie-breaks and ratings from the index. It requires no database or engine.
+
+```sh
+python doc/verify-season-1.py "PATH_TO_ASSETS"
+```

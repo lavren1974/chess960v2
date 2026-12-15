@@ -101,3 +101,26 @@ L’empreinte SHA-256 du **fichier PGN final non compressé** (1 201 588 3
 ## 7. Interprétation
 
 Chaque disposition a affronté les 960 dispositions avec les deux couleurs. Chaque paire ordonnée ne fournit qu’une observation. Le score mesure les performances avec ce moteur et cette cadence. Il ne prouve pas un gain forcé et ne permet pas de prédire le classement de joueurs humains.
+
+## 8. Télécharger et vérifier les données
+
+Dans [GitHub Releases](https://github.com/lavren1974/chess960v2/releases), ouvrez **v1.0.0** et dépliez **Assets**. Les données du championnat sont proposées séparément du code source. Téléchargez le fichier qui vous intéresse ou les six fichiers pour effectuer la vérification.
+
+| Fichier | Contenu |
+|---|---|
+| `chess960v2-season-1-pgn.zip` | Extrayez `chess960v2-season-1.pgn`. Utilisez un logiciel compatible avec le Chess960 qui lit la `FEN` de chaque partie. Les deux camps peuvent avoir des dispositions différentes. |
+| `chess960v2-season-1-standings.csv` | Les 960 dispositions dans l’ordre du classement général. La somme de `white_points` et de `black_points` donne `points`. |
+| `chess960v2-season-1-statistics.csv` | 960 lignes pour les Blancs, puis 960 pour les Noirs. Chaque couleur a son propre classement, un Elo initial et un Elo final. |
+| `chess960v2-season-1-games.csv.gz` | Index compressé avec gzip, dans l’ordre du PGN. Il indique la ronde, les deux numéros de disposition, le résultat, le motif de fin de partie, le nombre de demi-coups et l’ordre de calcul de l’Elo. |
+| `METHODOLOGY.md` | Version anglaise de ce guide avec des liens vers le code source de cette version. |
+| `SHA256SUMS` | Empreintes SHA-256 des cinq fichiers ci-dessus avant décompression. |
+
+Les CSV sont encodés en UTF-8, avec la virgule comme séparateur de champs et le point comme séparateur décimal. Importez `result` au format texte pour conserver `1-0`, `0-1` et `1/2-1/2`. Le champ `position_id` va de 1 à 960 et `scharnagl_index` de 0 à 959. Lisez `back_rank` de a à h. Le champ `score_pct` vaut 100 × points / parties.
+
+Dans l’index, `match_id` correspond au numéro de la partie sur le site et à son rang dans le PGN, à partir de 1. La [partie 543746](https://chess960v2.com/fr/results/game/543746) oppose `w-386` à `b-737`. Pour recalculer l’Elo, triez les lignes par valeur numérique croissante de `elo_order` avant d’appliquer la formule de la section 5.
+
+Depuis la racine du dépôt, lancez le [script de vérification](verify-season-1.py) avec Python 3.11 ou une version ultérieure. Remplacez `PATH_TO_ASSETS` par le dossier contenant les six fichiers d’origine. Le script vérifie les empreintes et recalcule les classements, les départages et les Elo à partir de l’index, sans base de données ni moteur d’échecs.
+
+```sh
+python doc/verify-season-1.py "PATH_TO_ASSETS"
+```
