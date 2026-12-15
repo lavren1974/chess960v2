@@ -1,1 +1,60 @@
+# Local configuration and credentials
+.env
+.env.*
+*.env
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+.npmrc
+/server/game/config.json
+/server/game/config_*.json
+/supabase/.temp/
+/supabase/.branches/
+
+# Data, exports and local snapshots
+/Backup/
+/server/game/rounds/
+*.sql
+!/supabase/schema.sql
+!/supabase/seed.sql
+*.sql.*
+*.dump
+*.backup
+*.bak
+*.sqlite*
+*.db
+*.db-*
+*.log
+*.zip
+*.tar
+*.tar.gz
+*.pgn
+!/server/game/internal/chess960/fixtures/pgns/*.pgn
+
+# Game builds
+/server/game/chess960v2
 *.exe
+*.test
+coverage.out
+
+# Web dependencies and generated artifacts
+node_modules/
+.next/
+.pnpm-store/
+out/
+*.tsbuildinfo
+/server/web/build/
+/server/web/next-env.d.ts
+/server/web/public/stockfish/
+/server/web/AGENTS.md
+coverage/
+
+# Tools and OS
+.vscode/
+.idea/
+.codex/
+.claude/
+.DS_Store
+Thumbs.db

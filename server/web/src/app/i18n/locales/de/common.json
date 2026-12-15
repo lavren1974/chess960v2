@@ -1,0 +1,402 @@
+{
+  "nav": {
+    "home": "Startseite",
+    "dashboard": "Dashboard",
+    "login": "Anmelden",
+    "register": "Registrieren",
+    "logout": "Abmelden",
+    "about": "Über",
+    "play": "Spielen",
+    "challenges": "Herausforderungen",
+    "standings": "Tabelle",
+    "standings960": "Tabelle (960)",
+    "ratings": "Ratings",
+    "results": "Ergebnisse",
+    "latestResults": "Neueste Ergebnisse",
+    "allResults": "Alle Ergebnisse",
+    "news": "News",
+    "stockfish": "Stockfish",
+    "createGame": "Spiel erstellen"
+  },
+  "meta": {
+    "defaultDescription": "Chess960v2 ist ein offenes Engine-Schach-Experiment: tausende Partien aus von Spielern gewählten Chess960-Starts, mit vollständig offenen Daten und Code."
+  },
+  "auth": {
+    "login": "Anmelden",
+    "register": "Konto erstellen",
+    "email": "E-Mail",
+    "emailPlaceholder": "Ihre E-Mail-Adresse",
+    "password": "Passwort",
+    "passwordPlaceholder": "Ihr Passwort",
+    "confirmPassword": "Passwort bestätigen",
+    "confirmPasswordPlaceholder": "Passwort wiederholen",
+    "loginError": "Ungültige E-Mail oder Passwort",
+    "registrationFailed": "Registrierung fehlgeschlagen",
+    "name": {
+      "label": "Name",
+      "placeholder": "Ihren Namen eingeben",
+      "tooShort": "Die minimale Namenslange betragt 6 Zeichen",
+      "taken": "Dieser Name ist bereits vergeben",
+      "available": "Dieser Name ist verfügbar",
+      "checkError": "Fehler bei der Überprüfung des Namens"
+    },
+    "errors": {
+      "This name is already taken": "Dieser Name ist bereits vergeben",
+      "This email is already registered": "Diese E-Mail-Adresse ist bereits registriert",
+      "Minimum name length is 6 characters": "Die minimale Namenslange betragt 6 Zeichen",
+      "Invalid email or password": "Ungültige E-Mail oder Passwort",
+      "Passwords do not match": "Passwörter stimmen nicht überein",
+      "Password must be at least 8 characters long": "Passwort muss mindestens 8 Zeichen lang sein",
+      "Values don't match": "Werte stimmen nicht überein",
+      "email_confirmation_required": "Bitte bestätige deine E-Mail-Adresse, bevor du dich anmeldest.",
+      "account_deletion_partial": "Wir haben deine App-Daten entfernt, konnten das Auth-Konto jedoch nicht vollständig löschen. Bitte wende dich an den Support, falls dies weiter auftritt."
+    }
+  },
+  "dashboard": {
+    "title": "Dashboard",
+    "settings": "Einstellungen",
+    "serverInfo": "Serverinformationen",
+    "clientInfo": "Clientinformationen",
+    "recentActivity": "Letzte Aktivität",
+    "profile": "Profil",
+    "sessions": "Sitzungen",
+    "activity": "Aktivität",
+    "accountInfo": {
+      "title": "Kontoinformationen",
+      "name": "Name",
+      "email": "E-Mail",
+      "id": "ID"
+    },
+    "dangerZone": {
+      "title": "Gefahrenzone",
+      "deleteButton": "Konto löschen",
+      "confirmMessage": "Sind Sie sicher, dass Sie Ihr Konto löschen möchten? Dies wird alle Ihre Reisen, Aufgaben und Kontodaten dauerhaft löschen. Diese Aktion kann nicht rückgängig gemacht werden.",
+      "confirmDelete": "Ja, mein Konto löschen",
+      "cancel": "Abbrechen"
+    },
+    "errors": {
+      "deleteUnexpected": "Ein unerwarteter Fehler ist beim Löschen Ihres Kontos aufgetreten"
+    },
+    "games": {
+      "title": "Letzte Partien",
+      "headers": {
+        "date": "Datum",
+        "white": "Weiß",
+        "black": "Schwarz",
+        "result": "Ergebnis",
+        "time": "Bedenkzeit",
+        "pgn": "PGN"
+      },
+      "status": {
+        "inProgress": "Läuft",
+        "finished": "Beendet",
+        "aborted": "Abgebrochen"
+      },
+      "method": {
+        "checkmate": "Schachmatt",
+        "resignation": "Aufgabe",
+        "stalemate": "Patt",
+        "timeout": "Zeitüberschreitung"
+      },
+      "side": {
+        "white": "Weiß",
+        "black": "Schwarz"
+      },
+      "empty": "Noch keine Partien.",
+      "loadMore": "Mehr laden",
+      "view": "Ansehen",
+      "notAvailable": "Noch nicht verfügbar",
+      "unknown": "Unbekannt"
+    },
+    "favorites": "Favoriten",
+    "favoritesEmpty": "Noch keine Favoriten. Sieh dir die Positionen an, um welche hinzuzufügen.",
+    "favoritesSideEmpty": "Keine Favoriten für diese Seite.",
+    "profileTab": {
+      "emailLabel": "E-Mail",
+      "emailDesc": "Primäre Kontaktadresse",
+      "memberSince": "Mitglied seit",
+      "memberSinceDesc": "Willkommen zurück!",
+      "memberSinceUnknown": "Unbekannt",
+      "manageIntro": "Verwalte deine persönlichen Informationen und Einstellungen.",
+      "name": "Name",
+      "userId": "Benutzer-ID",
+      "dangerTitle": "Gefahrenzone",
+      "dangerDesc": "Lösche dein Konto und alle zugehörigen Daten.",
+      "delete": "Konto löschen",
+      "deleteConfirmTitle": "Kontolöschung bestätigen",
+      "deleteConfirmBody": "Diese Aktion entfernt dein Konto und deine Daten dauerhaft. Dies kann nicht rückgängig gemacht werden.",
+      "cancel": "Abbrechen",
+      "accountSettings": "Kontoeinstellungen",
+      "unexpectedError": "Es ist ein unerwarteter Fehler aufgetreten",
+      "profileUpdated": "Profil aktualisiert.",
+      "changePassword": "Passwort ändern (optional)",
+      "currentPassword": "Aktuelles Passwort",
+      "currentPasswordPlaceholder": "Aktuelles Passwort eingeben",
+      "newPassword": "Neues Passwort",
+      "newPasswordPlaceholder": "Neues Passwort eingeben",
+      "confirmNewPassword": "Neues Passwort bestätigen",
+      "confirmNewPasswordPlaceholder": "Neues Passwort bestätigen",
+      "submit": "Profil aktualisieren",
+      "submitting": "Aktualisiere..."
+    }
+  },
+  "play": "Spielen",
+  "add": "Hinzufügen",
+  "footer": {
+    "about": "Über uns",
+    "description": "Chess960v2 ist ein innovativer Ansatz für Fischer-Random-Schach mit doppelter Randomisierung der Startpositionen. Wir führen Turniere zwischen Schach-Engines durch und erforschen neue Strategien und Taktiken unter Bedingungen völliger Eröffnungsunvorhersehbarkeit.",
+    "quickLinks": "Schnellzugriff",
+    "resources": "Ressourcen",
+    "connect": "Kontakt",
+    "emailUs": "E-Mail senden",
+    "copyright": "© {{year}} SB-Next. Alle Rechte vorbehalten.",
+    "links": {
+      "supabaseDocs": "Supabase-Dokumentation",
+      "githubRepo": "GitHub-Repository",
+      "nextDocs": "Next.js-Dokumentation"
+    },
+    "social": {
+      "github": "GitHub",
+      "twitter": "Twitter",
+      "linkedin": "LinkedIn",
+      "facebook": "Facebook"
+    }
+  },
+  "viewer": {
+    "move": "Zug",
+    "back": "Zurück",
+    "play": "Abspielen",
+    "pause": "Pause",
+    "moves": "Züge",
+    "pgn": "PGN",
+    "speed": "Geschwindigkeit",
+    "flip": "Drehen",
+    "showPGN": "PGN anzeigen",
+    "hidePGN": "PGN ausblenden",
+    "copyPGN": "PGN kopieren",
+    "pgnCopied": "Kopiert",
+    "pgnCopyFailed": "Kopieren fehlgeschlagen"
+  },
+  "results": {
+    "gameBadge": "Partieansicht",
+    "gameTitle": "Partie Nr. {{id}}",
+    "gameDescription": "Spielen Sie die Züge auf dem Brett nach und analysieren Sie die Stellungen mit der Engine.",
+    "matchDetails": "Partiedetails",
+    "noGamePgn": "Die PGN-Datei für diese Partie ist noch nicht verfügbar.",
+    "gameLoadError": "Die Partie konnte nicht geladen werden.",
+    "latestTitle": "Neueste Ergebnisse",
+    "allTitle": "Alle Ergebnisse",
+    "playerTitle": "Ergebnisse Spieler {{name}}",
+    "roundTitle": "Ergebnisse Runde {{id}}",
+    "currentElo": "Aktuelle ELO",
+    "countShown": "{{count}} angezeigt",
+    "perPage": "Pro Seite:",
+    "first": "Erste",
+    "last": "Letzte",
+    "previous": "Zurück",
+    "next": "Weiter",
+    "pageStatus": "Seite {{page}} / {{totalPages}} • insgesamt {{total}}",
+    "scopeLabel": "Ansicht:",
+    "scopeLatest": "Neueste (50)",
+    "scopeAll": "Alle (960)",
+    "headers": {
+      "id": "ID",
+      "white": "Weiß",
+      "black": "Schwarz",
+      "round": "Runde",
+      "result": "Ergebnis",
+      "pgn": "PGN",
+      "game": "Partie"
+    },
+    "retry": "Wiederholen"
+  },
+  "standings": {
+    "loadError": {
+      "title": "Ergebnisse sind vorübergehend nicht verfügbar",
+      "description": "Die Turnierdaten konnten nicht geladen werden. Bitte versuche es später erneut. Ein Verbindungsfehler bedeutet nicht, dass keine Partien gespielt wurden."
+    },
+    "title": "Turniertabelle",
+    "championshipLabel": "Meisterschaft",
+    "tabs": {
+      "all": "Alle",
+      "white": "Weiß",
+      "black": "Schwarz"
+    },
+    "viewRound": "Runde ansehen:",
+    "open": "Öffnen",
+    "championshipStatus": {
+      "active": "aktiv",
+      "completed": "abgeschlossen",
+      "finished": "abgeschlossen",
+      "archived": "archiviert",
+      "upcoming": "bevorstehend"
+    },
+    "headers": {
+      "rank": "#",
+      "agentId": "Agent-ID",
+      "played": "Gespielt",
+      "wins": "S",
+      "draws": "U",
+      "losses": "N",
+      "points": "Punkte",
+      "bergvizer": "Bergvizer",
+      "form": "Form"
+    },
+    "favoritesLoginPrompt": "Melde dich an, um deine Lieblingspositionen freizuschalten.",
+    "form": {
+      "win": "S",
+      "draw": "U",
+      "loss": "N",
+      "winTitle": "Sieg",
+      "drawTitle": "Unentschieden",
+      "lossTitle": "Niederlage"
+    }
+  },
+  "ratings": {
+    "title": "Ratings",
+    "tabs": {
+      "all": "Alle",
+      "white": "Weiß",
+      "black": "Schwarz"
+    },
+    "headers": {
+      "rank": "#",
+      "agentId": "Agent-ID",
+      "elo": "ELO",
+      "delta": "Δ"
+    }
+  },
+  "playPage": {
+    "title": "Spielen",
+    "favorites": "Favoriten",
+    "joinTitle": "Per Link beitreten",
+    "linkPlaceholder": "Spiel-Link einfügen…",
+    "goButton": "Los",
+    "createTitle": "Partie erstellen",
+    "color": "Farbe",
+    "white": "Weiß",
+    "black": "Schwarz",
+    "timeControl": "Bedenkzeit (inaktiv)",
+    "hiddenMode": "Modus: versteckte Figuren",
+    "fen": "Initiale FEN",
+    "preview": "Vorschau",
+    "createButton": "Erstellen",
+    "cancel": "Abbrechen",
+    "loginPrompt": "Zum Spielen bitte anmelden.",
+    "toLogin": "Zum Login",
+    "invalidLink": "Ungültiger Spiel-Link",
+    "previewHint": "Klicke auf den Farbauswahl-Knopf und wähle eine Startposition aus deinen Favoriten",
+    "attention": "Achtung",
+    "favoritesRequirement": "Zum Mitspielen benötigst du mindestens eine Favoritenposition für Weiß und eine für Schwarz.",
+    "selectPositionRequired": "Bitte wähle eine Position aus deinen Favoriten, bevor du eine Partie erstellst.",
+    "joinSelectTitle": "Wähle deine Startposition zum Beitreten",
+    "joinPreview": "Vorschau",
+    "joinButton": "Partie beitreten",
+    "waitingForConnection": "Warte auf Verbindung…",
+    "gameserver": "Spielserver",
+    "ws": {
+      "connected": "Verbunden",
+      "connecting": "Verbindung wird hergestellt",
+      "disconnected": "Getrennt",
+      "error": "Verbindungsfehler"
+    },
+    "yourTurn": "Du bist am Zug",
+    "waitTurn": "Warte auf den Gegner",
+    "gameOver": "Partie beendet",
+    "outcome": "Ergebnis",
+    "by": "durch",
+    "offerDraw": "Remis anbieten",
+    "acceptDraw": "Remis annehmen",
+    "drawOffered": "Der Gegner bietet Remis an.",
+    "drawOfferedByYou": "Du hast Remis angeboten.",
+    "resign": "Aufgeben",
+    "confirmResign": "Aufgeben und die Partie verlieren?",
+    "confirmAcceptDraw": "Remis annehmen und die Partie beenden?",
+    "drawRejected": "Remis abgelehnt.",
+    "cancelDraw": "Abbrechen",
+    "resignTitle": "Aufgabe bestätigen",
+    "acceptDrawTitle": "Remis bestätigen",
+    "errors": {
+      "illegalMove": "Ungültiger Zug",
+      "notYourTurn": "Du bist nicht am Zug",
+      "gameNotStarted": "Partie hat noch nicht begonnen"
+    },
+    "openPlay": "Spielen",
+    "joinSideRequirement": "Zum Beitreten füge zuerst mindestens eine Favoritenposition für {{side}} hinzu und öffne den Link erneut.",
+    "selectionRequired": "Auswahl erforderlich"
+  },
+  "challengesPage": {
+    "title": "Herausforderungen",
+    "subtitle": "Offene Partien warten auf einen Gegner",
+    "empty": "Keine offenen Herausforderungen.",
+    "authRequired": "Anmeldung erforderlich",
+    "loginPrompt": "Bitte melde dich an, um Herausforderungen zu sehen.",
+    "goToLogin": "Zum Login",
+    "loadFailed": "Herausforderungen konnten nicht geladen werden: {{message}}",
+    "favoritesRequirement": "Um eine Herausforderung anzunehmen, füge mindestens eine Lieblingsposition für Weiß und eine für Schwarz hinzu.",
+    "none": "keine",
+    "white": "Weiß",
+    "black": "Schwarz",
+    "open": "frei",
+    "taken": "belegt",
+    "acceptAs": "Annehmen als {{side}}",
+    "completeFavorites": "Favoriten vervollständigen, um anzunehmen",
+    "headers": {
+      "id": "ID",
+      "created": "Erstellt",
+      "creator": "Ersteller",
+      "prefers": "Bevorzugt",
+      "vacant": "Frei",
+      "time": "Zeit",
+      "action": "Aktion"
+    }
+  },
+  "positions": {
+    "empty": "Keine Positionen zum Anzeigen",
+    "title": "Positionen",
+    "guidance": {
+      "bishops": "Die Läufer müssen auf Feldern unterschiedlicher Farbe stehen (einer hell, einer dunkel).",
+      "kingRooks": "Der König muss zwischen zwei Türmen stehen, damit Rochaden auf beiden Seiten möglich sind."
+    },
+    "hint": "Wähle eine Figur und klicke auf ein Feld, um sie zu setzen oder zu entfernen. Mit Löschen zurücksetzen."
+  },
+  "common": {
+    "clear": "Löschen",
+    "cancel": "Auswahl aufheben"
+  },
+  "analysis": {
+    "title": "Engine-Analyse",
+    "tooltipToggle": "Engine-Analyse umschalten",
+    "loading": "Engine wird geladen…",
+    "thinking": "Berechnet…",
+    "depth": "Tiefe {{n}}",
+    "engineLine": "Stockfish 19 NNUE",
+    "disabled": "Analyse ist aus. Zum Bewerten einschalten.",
+    "error": "Engine-Fehler: {{message}}",
+    "mateIn": "Matt in {{n}}",
+    "matedIn": "Mattgesetzt in {{n}}",
+    "bestMove": "Bester Zug",
+    "principalVariation": "Hauptvariante"
+  },
+  "interface": {
+    "navigation": "Hauptnavigation",
+    "tournament": "Turnier",
+    "openMenu": "Menü öffnen",
+    "closeMenu": "Menü schließen",
+    "theme": "Design wechseln",
+    "language": "Sprache wählen",
+    "skip": "Zum Inhalt springen",
+    "footerTagline": "Dein erster Zug beginnt mit einer Wahl.",
+    "openExperiment": "Offener Code. Unendliche Möglichkeiten.",
+    "loginIntro": "Zurück zu deinen Lieblingsstellungen und Entdeckungen.",
+    "registerIntro": "Stellungen speichern. Neue Strategien entdecken.",
+    "noAccount": "Noch kein Konto?",
+    "hasAccount": "Du hast bereits ein Konto?",
+    "standingsDescription": "Meisterschaftsergebnisse und der Wettbewerb um die stärkste Startposition.",
+    "ratingsDescription": "ELO-Wertungen und die Entwicklung der Startpositionen.",
+    "resultsDescription": "Alle Meisterschaftspartien mit Zugansicht und Analyse.",
+    "standings960Description": "Turnierergebnisse nach Chess960-Startposition.",
+    "newsDescription": "Neuigkeiten zur Meisterschaft, neue Entdeckungen und die Entwicklung des Experiments.",
+    "readArticle": "Artikel lesen"
+  }
+}

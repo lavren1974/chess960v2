@@ -1,0 +1,11 @@
+node_modules
+.next
+.next/dev
+out
+public/stockfish
+public/pieces
+pnpm-lock.yaml
+*.tsbuildinfo
+**/*.min.js
+**/*.bundle.js
+src/app/i18n/locales/**/*.json

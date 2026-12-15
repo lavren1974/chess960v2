@@ -1,0 +1,21 @@
+overrides:
+  # eslint-config-next supports ESLint 10. These releases still declare only
+  # older peers. Extend their ranges only for the ESLint version tested here.
+  'eslint-plugin-import@2.32.0>eslint:peer': '^2 || ^3 || ^4 || ^5 || ^6 || ^7.2.0 || ^8 || ^9 || 10.17.0'
+  'eslint-plugin-jsx-a11y@6.10.2>eslint:peer': '^3 || ^4 || ^5 || ^6 || ^7 || ^8 || ^9 || 10.17.0'
+  'eslint-plugin-react@7.37.5>eslint:peer': '^3 || ^4 || ^5 || ^6 || ^7 || ^8 || ^9.7 || 10.17.0'
+allowBuilds:
+  '@tailwindcss/oxide': false
+  sharp: false
+  stockfish: false
+  unrs-resolver: false
+minimumReleaseAgeExclude:
+  - baseline-browser-mapping@2.11.8 || 2.11.33
+  - daisyui@5.7.9 || 5.7.33
+  - lucide-react@1.44.0
+  - react-dom@19.3.0
+  - react@19.3.0
+  - scheduler@0.28.0
+  - i18next-browser-languagedetector@8.2.3
+  - i18next@26.5.11
+  - react-i18next@17.1.9

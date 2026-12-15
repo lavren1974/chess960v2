@@ -1,0 +1,401 @@
+{
+  "nav": {
+    "home": "Inicio",
+    "dashboard": "Panel",
+    "login": "Iniciar sesión",
+    "register": "Registrarse",
+    "logout": "Cerrar sesión",
+    "about": "Acerca de",
+    "play": "Jugar",
+    "challenges": "Desafíos",
+    "standings": "Clasificación",
+    "standings960": "Clasificación (960)",
+    "ratings": "Ratings",
+    "results": "Resultados",
+    "latestResults": "Resultados recientes",
+    "allResults": "Todos los resultados",
+    "news": "Noticias",
+    "stockfish": "Stockfish",
+    "createGame": "Crear partida"
+  },
+  "meta": {
+    "defaultDescription": "Chess960v2 es un experimento abierto de ajedrez con motores: miles de partidas desde inicios Chess960 elegidos por los jugadores, con datos y código totalmente abiertos."
+  },
+  "auth": {
+    "register": "Registrarse",
+    "login": "Iniciar sesión",
+    "email": "Correo electrónico",
+    "emailPlaceholder": "Ingrese su correo electrónico",
+    "password": "Contraseña",
+    "passwordPlaceholder": "Ingrese su contraseña",
+    "confirmPassword": "Confirmar contraseña",
+    "confirmPasswordPlaceholder": "Confirme su contraseña",
+    "name": {
+      "label": "Nombre",
+      "placeholder": "Ingrese su nombre",
+      "tooShort": "La longitud mínima del nombre es de 6 caracteres",
+      "taken": "Este nombre ya está en uso",
+      "available": "Este nombre está disponible",
+      "checkError": "Error al verificar la disponibilidad del nombre"
+    },
+    "registrationFailed": "Error en el registro",
+    "errors": {
+      "This name is already taken": "Este nombre ya está en uso",
+      "This email is already registered": "Este correo ya está registrado",
+      "Minimum name length is 6 characters": "La longitud minima del nombre es de 6 caracteres",
+      "Invalid email or password": "Correo o contraseña inválidos",
+      "Passwords do not match": "Las contraseñas no coinciden",
+      "Password must be at least 8 characters long": "La contraseña debe tener al menos 8 caracteres",
+      "Values don't match": "Los valores no coinciden",
+      "email_confirmation_required": "Confirma tu correo electrónico antes de iniciar sesión.",
+      "account_deletion_partial": "Eliminamos tus datos en la aplicación, pero no pudimos borrar completamente la cuenta de autenticación. Contacta soporte si persiste."
+    }
+  },
+  "dashboard": {
+    "title": "Panel",
+    "settings": "Ajustes",
+    "serverInfo": "Información del servidor",
+    "clientInfo": "Información del cliente",
+    "recentActivity": "Actividad reciente",
+    "profile": "Perfil",
+    "sessions": "Sesiones",
+    "activity": "Actividad",
+    "accountInfo": {
+      "title": "Información de la cuenta",
+      "name": "Nombre",
+      "email": "Correo electrónico",
+      "id": "ID"
+    },
+    "dangerZone": {
+      "title": "Zona de peligro",
+      "deleteButton": "Eliminar cuenta",
+      "confirmMessage": "¿Está seguro de que desea eliminar su cuenta? Esto eliminará permanentemente todos sus viajes y datos de cuenta. Esta acción no se puede deshacer.",
+      "confirmDelete": "Sí, eliminar mi cuenta",
+      "cancel": "Cancelar"
+    },
+    "errors": {
+      "deleteUnexpected": "Ocurrió un error inesperado al eliminar su cuenta"
+    },
+    "games": {
+      "title": "Partidas recientes",
+      "headers": {
+        "date": "Fecha",
+        "white": "Blancas",
+        "black": "Negras",
+        "result": "Resultado",
+        "time": "Control de tiempo",
+        "pgn": "PGN"
+      },
+      "status": {
+        "inProgress": "En curso",
+        "finished": "Finalizada",
+        "aborted": "Anulada"
+      },
+      "method": {
+        "checkmate": "Jaque mate",
+        "resignation": "Rendición",
+        "stalemate": "Tablas por ahogado",
+        "timeout": "Tiempo agotado"
+      },
+      "side": {
+        "white": "Blancas",
+        "black": "Negras"
+      },
+      "empty": "Aún no hay partidas.",
+      "loadMore": "Cargar más",
+      "view": "Ver",
+      "notAvailable": "Aún no disponible",
+      "unknown": "Desconocido"
+    },
+    "favorites": "Favoritos",
+    "favoritesEmpty": "Aún no hay favoritos. Revisa las posiciones para añadir algunos.",
+    "favoritesSideEmpty": "Sin favoritos para este bando todavía.",
+    "profileTab": {
+      "emailLabel": "Correo electrónico",
+      "emailDesc": "Dirección de contacto principal",
+      "memberSince": "Miembro desde",
+      "memberSinceDesc": "¡Bienvenido de nuevo!",
+      "memberSinceUnknown": "Desconocido",
+      "manageIntro": "Administra tu información personal y preferencias.",
+      "name": "Nombre",
+      "userId": "ID de usuario",
+      "dangerTitle": "Zona de peligro",
+      "dangerDesc": "Elimina tu cuenta y todos los datos asociados.",
+      "delete": "Eliminar cuenta",
+      "deleteConfirmTitle": "Confirmar eliminación de cuenta",
+      "deleteConfirmBody": "Esta acción eliminará permanentemente tu cuenta y datos. No se puede deshacer.",
+      "cancel": "Cancelar",
+      "accountSettings": "Configuración de la cuenta",
+      "unexpectedError": "Ocurrió un error inesperado",
+      "profileUpdated": "Perfil actualizado.",
+      "changePassword": "Cambiar contraseña (opcional)",
+      "currentPassword": "Contraseña actual",
+      "currentPasswordPlaceholder": "Ingresa la contraseña actual",
+      "newPassword": "Nueva contraseña",
+      "newPasswordPlaceholder": "Ingresa la nueva contraseña",
+      "confirmNewPassword": "Confirmar nueva contraseña",
+      "confirmNewPasswordPlaceholder": "Confirma la nueva contraseña",
+      "submit": "Actualizar perfil",
+      "submitting": "Actualizando..."
+    }
+  },
+  "play": "Jugar",
+  "add": "Añadir",
+  "footer": {
+    "about": "Sobre Nosotros",
+    "description": "Chess960v2 es un enfoque innovador del ajedrez Fischer Random con doble aleatorización de las posiciones iniciales. Realizamos torneos entre motores de ajedrez, explorando nuevas estrategias y tácticas en condiciones de total imprevisibilidad de la apertura.",
+    "quickLinks": "Enlaces Rápidos",
+    "resources": "Recursos",
+    "connect": "Conéctate con Nosotros",
+    "emailUs": "Envíanos un Email",
+    "copyright": "© {{year}} SB-Next. Todos los derechos reservados.",
+    "links": {
+      "supabaseDocs": "Documentación de Supabase",
+      "githubRepo": "Repositorio de GitHub",
+      "nextDocs": "Documentación de Next.js"
+    },
+    "social": {
+      "github": "GitHub",
+      "twitter": "Twitter",
+      "linkedin": "LinkedIn",
+      "facebook": "Facebook"
+    }
+  },
+  "results": {
+    "gameBadge": "Visor de partidas",
+    "gameTitle": "Partida n.º {{id}}",
+    "gameDescription": "Reproduce las jugadas en el tablero y analiza las posiciones con el motor.",
+    "matchDetails": "Detalles de la partida",
+    "noGamePgn": "El archivo PGN de esta partida aún no está disponible.",
+    "gameLoadError": "No se pudo cargar la partida.",
+    "latestTitle": "Resultados recientes",
+    "allTitle": "Todos los resultados",
+    "playerTitle": "Resultados del jugador {{name}}",
+    "roundTitle": "Resultados de la ronda {{id}}",
+    "currentElo": "ELO actual",
+    "countShown": "{{count}} mostrados",
+    "perPage": "Por página:",
+    "first": "Primera",
+    "last": "Última",
+    "previous": "Anterior",
+    "next": "Siguiente",
+    "pageStatus": "Página {{page}} / {{totalPages}} • {{total}} en total",
+    "scopeLabel": "Ver:",
+    "scopeLatest": "Recientes (50)",
+    "scopeAll": "Todos (960)",
+    "headers": {
+      "id": "ID",
+      "white": "Blancas",
+      "black": "Negras",
+      "round": "Ronda",
+      "result": "Resultado",
+      "pgn": "PGN",
+      "game": "Partida"
+    },
+    "retry": "Reintentar"
+  },
+  "standings": {
+    "loadError": {
+      "title": "Los resultados no están disponibles temporalmente",
+      "description": "No se pudieron cargar los datos del torneo. Inténtalo de nuevo más tarde. Un error de conexión no significa que no se hayan jugado partidas."
+    },
+    "title": "Tabla del torneo",
+    "championshipLabel": "Campeonato",
+    "tabs": {
+      "all": "Todos",
+      "white": "Blancas",
+      "black": "Negras"
+    },
+    "viewRound": "Ver ronda:",
+    "open": "Abrir",
+    "championshipStatus": {
+      "active": "activo",
+      "completed": "completado",
+      "finished": "terminado",
+      "archived": "archivado",
+      "upcoming": "proximo"
+    },
+    "headers": {
+      "rank": "#",
+      "agentId": "ID del agente",
+      "played": "Jugadas",
+      "wins": "G",
+      "draws": "E",
+      "losses": "P",
+      "points": "Puntos",
+      "bergvizer": "Bergvizer",
+      "form": "Forma"
+    },
+    "favoritesLoginPrompt": "Inicia sesión para desbloquear tus posiciones favoritas.",
+    "form": {
+      "win": "G",
+      "draw": "E",
+      "loss": "P",
+      "winTitle": "Victoria",
+      "drawTitle": "Empate",
+      "lossTitle": "Derrota"
+    }
+  },
+  "ratings": {
+    "title": "Ratings",
+    "tabs": {
+      "all": "Todos",
+      "white": "Blancas",
+      "black": "Negras"
+    },
+    "headers": {
+      "rank": "#",
+      "agentId": "ID del agente",
+      "elo": "ELO",
+      "delta": "Δ"
+    }
+  },
+  "viewer": {
+    "move": "Jugada",
+    "back": "Volver",
+    "play": "Reproducir",
+    "pause": "Pausa",
+    "moves": "Movimientos",
+    "pgn": "PGN",
+    "speed": "Velocidad",
+    "flip": "Invertir",
+    "showPGN": "Mostrar PGN",
+    "hidePGN": "Ocultar PGN",
+    "copyPGN": "Copiar PGN",
+    "pgnCopied": "Copiado",
+    "pgnCopyFailed": "No se pudo copiar"
+  },
+  "playPage": {
+    "title": "Jugar",
+    "favorites": "Favoritos",
+    "joinTitle": "Unirse por enlace",
+    "linkPlaceholder": "Pega el enlace del juego…",
+    "goButton": "Ir",
+    "createTitle": "Crear partida",
+    "color": "Color",
+    "white": "Blancas",
+    "black": "Negras",
+    "timeControl": "Control de tiempo (inactivo)",
+    "hiddenMode": "Modo de piezas ocultas",
+    "fen": "FEN inicial",
+    "preview": "Previsualización",
+    "createButton": "Crear partida",
+    "cancel": "Cancelar",
+    "loginPrompt": "Inicia sesión para jugar.",
+    "toLogin": "Ir a iniciar sesión",
+    "invalidLink": "Enlace de juego no válido",
+    "previewHint": "Haz clic en el botón de selección de color y elige una posición inicial de tus favoritos",
+    "attention": "Atención",
+    "favoritesRequirement": "Para participar, añade al menos una posición favorita para Blancas y otra para Negras.",
+    "selectPositionRequired": "Selecciona una posición de tus favoritos antes de crear una partida.",
+    "joinSelectTitle": "Selecciona tu posición inicial para unirte",
+    "joinPreview": "Vista previa",
+    "joinButton": "Unirse a la partida",
+    "waitingForConnection": "Esperando conexión…",
+    "gameserver": "Servidor de juego",
+    "ws": {
+      "connected": "Conectado",
+      "connecting": "Conectando",
+      "disconnected": "Desconectado",
+      "error": "Error de conexión"
+    },
+    "yourTurn": "Tu turno",
+    "waitTurn": "Esperando al oponente",
+    "gameOver": "Partida terminada",
+    "outcome": "Resultado",
+    "by": "por",
+    "offerDraw": "Ofrecer tablas",
+    "acceptDraw": "Aceptar tablas",
+    "drawOffered": "El oponente ofrece tablas.",
+    "drawOfferedByYou": "Has ofrecido tablas.",
+    "resign": "Abandonar",
+    "confirmResign": "¿Abandonar y perder la partida?",
+    "confirmAcceptDraw": "¿Aceptar tablas y terminar la partida?",
+    "drawRejected": "Tablas rechazadas.",
+    "cancelDraw": "Cancelar",
+    "resignTitle": "Confirmar abandono",
+    "acceptDrawTitle": "Confirmar tablas",
+    "errors": {
+      "illegalMove": "Movimiento ilegal",
+      "notYourTurn": "No es tu turno",
+      "gameNotStarted": "La partida aún no ha comenzado"
+    },
+    "openPlay": "Jugar",
+    "joinSideRequirement": "Para unirte, añade al menos una posición favorita para {{side}} y vuelve a abrir el enlace.",
+    "selectionRequired": "Selección requerida"
+  },
+  "challengesPage": {
+    "title": "Desafíos",
+    "subtitle": "Partidas abiertas esperando a un oponente",
+    "empty": "No hay desafíos abiertos.",
+    "authRequired": "Autenticación requerida",
+    "loginPrompt": "Inicia sesión para ver los desafíos.",
+    "goToLogin": "Ir a iniciar sesión",
+    "loadFailed": "Error al cargar los desafíos: {{message}}",
+    "favoritesRequirement": "Para aceptar un desafío, añade al menos una posición favorita para blancas y otra para negras.",
+    "none": "ninguno",
+    "white": "Blancas",
+    "black": "Negras",
+    "open": "libre",
+    "taken": "ocupado",
+    "acceptAs": "Aceptar como {{side}}",
+    "completeFavorites": "Completa tus favoritos para aceptar",
+    "headers": {
+      "id": "ID",
+      "created": "Creado",
+      "creator": "Creador",
+      "prefers": "Prefiere",
+      "vacant": "Vacante",
+      "time": "Tiempo",
+      "action": "Acción"
+    }
+  },
+  "positions": {
+    "empty": "No hay posiciones para mostrar",
+    "title": "Posiciones",
+    "guidance": {
+      "bishops": "Los alfiles deben colocarse en casillas de distinto color (uno en blanca y otro en negra).",
+      "kingRooks": "El rey debe estar entre dos torres para permitir el enroque en ambos lados."
+    },
+    "hint": "Selecciona una pieza y haz clic en una casilla para colocarla o quitarla. Usa Borrar para reiniciar."
+  },
+  "common": {
+    "clear": "Borrar",
+    "cancel": "Cancelar selección"
+  },
+  "analysis": {
+    "title": "Análisis del motor",
+    "tooltipToggle": "Activar/desactivar análisis del motor",
+    "loading": "Cargando motor…",
+    "thinking": "Pensando…",
+    "depth": "Profundidad {{n}}",
+    "engineLine": "Stockfish 19 NNUE",
+    "disabled": "El análisis está desactivado. Actívalo para evaluar.",
+    "error": "Error del motor: {{message}}",
+    "mateIn": "Mate en {{n}}",
+    "matedIn": "Recibe mate en {{n}}",
+    "bestMove": "Mejor jugada",
+    "principalVariation": "Línea principal"
+  },
+  "interface": {
+    "navigation": "Navegación principal",
+    "tournament": "Torneo",
+    "openMenu": "Abrir menú",
+    "closeMenu": "Cerrar menú",
+    "theme": "Cambiar tema",
+    "language": "Elegir idioma",
+    "skip": "Saltar al contenido",
+    "footerTagline": "Tu primera jugada empieza con una elección.",
+    "openExperiment": "Código abierto. Posibilidades infinitas.",
+    "loginIntro": "Vuelve a tus posiciones favoritas y descubrimientos.",
+    "registerIntro": "Guarda posiciones. Explora nuevas estrategias.",
+    "noAccount": "¿Aún no tienes cuenta?",
+    "hasAccount": "¿Ya tienes una cuenta?",
+    "standingsDescription": "Resultados del campeonato y la competición entre posiciones iniciales.",
+    "ratingsDescription": "Clasificaciones ELO y evolución de las posiciones iniciales.",
+    "resultsDescription": "Todas las partidas del campeonato, con visor de jugadas y análisis.",
+    "standings960Description": "Resultados del torneo por posición inicial de Chess960.",
+    "newsDescription": "Novedades del campeonato, nuevos descubrimientos y evolución del experimento.",
+    "readArticle": "Leer artículo"
+  }
+}
