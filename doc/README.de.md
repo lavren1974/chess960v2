@@ -1,0 +1,52 @@
+# Chess960v2
+
+🌐 [English](../README.md) · [Русский](README.ru.md) · **Deutsch** · [Français](README.fr.md) · [Español](README.es.md)
+
+**Was wäre, wenn Weiß und Schwarz ihre Startaufstellungen unabhängig voneinander wählen könnten?** Bei Chess960v2 hat jede Seite 960 Möglichkeiten, ihre Figuren auf der Grundreihe aufzustellen. Die Läufer stehen auf Feldern unterschiedlicher Farbe und der König steht zwischen den Türmen. Die Bauern beginnen auf den gewohnten Feldern. Für die Rochade gelten die Regeln von Chess960.
+
+[Projektwebsite](https://chess960v2.com/de) · [Tabelle nach Startaufstellung](https://chess960v2.com/de/standings960?champ=1) · [Partiearchiv](https://chess960v2.com/de/results/all?champ=1) · [Lokale Einrichtung (auf Englisch)](setup.md)
+
+## Erste Meisterschaft
+
+Stockfish 15.1 spielte bei allen **960 × 960 = 921.600** Kombinationen von Startaufstellungen gegen sich selbst. Pro Zug standen zwei Sekunden zur Verfügung. Jede Aufstellung kam in 960 Partien mit Weiß und 960 Partien mit Schwarz zum Einsatz.
+
+Aufstellung Nr. 386 gewann die Meisterschaft mit 789,5 Punkten als Weiß und 644 Punkten als Schwarz. Ihr Spiegelbild, Nr. 764, belegte den zweiten Platz. Aufstellung Nr. 737 landete auf Platz 397, besiegte die Siegerin aber mit beiden Farben.
+
+| Startaufstellung | Grundreihe (a bis h) | Platz | Punkte von 1.920 |
+|---|---|---:|---:|
+| Nr. 386 | `BQRBNNKR` | 1 | 1.433,5 |
+| Nr. 764 | `RKNNBRQB` | 2 | 1.417,5 |
+| Nr. 737 | `BBRKNNQR` | 397 | 988 |
+| Nr. 519 (klassisches Schach) | `RNBQKBNR` | 576 | 911,5 |
+
+## Eine einzelne Partie spielen lassen
+
+Für eine einzelne Partie brauchst du keine Datenbank. Installiere Go 1.26 oder neuer und [Stockfish](https://stockfishchess.org/download/). Das Beispiel setzt voraus, dass `stockfish` über `PATH` aufrufbar ist. Alternativ kannst du in einer lokalen Kopie der [Beispielkonfiguration](../server/game/config.sample.json) unter `engine` den Pfad zur ausführbaren Datei der UCI-Engine eintragen und die Kopie mit `-config` angeben.
+
+```sh
+cd server/game
+go run . -config config.sample.json -out sample.pgn BQRBNNKR bbrknnqr
+```
+
+Weiß spielt mit Aufstellung Nr. 386, Schwarz mit Nr. 737. Gib die Figuren beider Grundreihen von der a-Linie bis zur h-Linie an. Verwende Großbuchstaben für Weiß und Kleinbuchstaben für Schwarz.
+
+Öffne `sample.pgn` in einem PGN-Programm, das Chess960 unterstützt. Die Beispielkonfiguration sieht nur 100 ms pro Zug vor. Das Ergebnis kann daher von dem der [Partie aus der ersten Meisterschaft](https://chess960v2.com/de/results/game/543746) abweichen.
+
+## Aufbau des Repositorys
+
+| Pfad | Inhalt |
+|---|---|
+| [server/game](../server/game) | Ein Go-Programm, das UCI-Engines startet, PGN-Dateien erstellt und die Tabelle sowie die Elo-Wertungen in Supabase aktualisiert. |
+| [server/web](../server/web) | Eine Next.js-Website mit Tabellen, Wertungen, Partien zum Nachspielen, Startaufstellungen und Analyse im Browser. Die Website ist in fünf Sprachen verfügbar. |
+| [supabase](../supabase) | Das Datenbankschema für ein neues Supabase-Projekt und eine optionale Demo mit zwei Partien. |
+| [doc/setup.md](setup.md) | Englische Anleitung zum Einrichten der Umgebung, zum Starten beider Komponenten und zur Überprüfung der Ergebnisse. |
+
+Für ein eigenes Turnier brauchst du ein Supabase-Projekt und einen Spielplan. Das [Demoskript](../supabase/seed.sql) erzeugt alle 960 Startaufstellungen und setzt zwei Partien mit vertauschten Farben an. Auf der Projektwebsite findest du das [Archiv der ersten Meisterschaft](https://chess960v2.com/de/results/all?champ=1).
+
+## Lizenz und Komponenten von Drittanbietern
+
+Chess960v2 steht unter der [MIT-Lizenz](../LICENSE).
+
+Für die mitgelieferte Chess960-Bibliothek gilt weiterhin die [ursprüngliche MIT-Lizenz](../server/game/internal/chess960/LICENSE). Angaben zur Urheberschaft und zu den lokalen Änderungen findest du in [NOTICE.md](../server/game/internal/chess960/NOTICE.md).
+
+Für die Analyse im Browser verwendet die Website [Stockfish.js](https://github.com/nmrugg/stockfish.js). Die Installation erfolgt über pnpm. Das Turnierprogramm verwendet eine separat installierte UCI-Engine. Für jede Engine gelten die jeweiligen Lizenzbedingungen.

@@ -1,5 +1,7 @@
 # Chess960v2
 
+🌐 **English** · [Русский](doc/README.ru.md) · [Deutsch](doc/README.de.md) · [Français](doc/README.fr.md) · [Español](doc/README.es.md)
+
 **What if White and Black could choose their starting positions independently?** In Chess960v2, each side has 960 ways to arrange its back rank. The bishops start on opposite-colored squares, and the king starts between the rooks. Pawns start on their usual squares, and Chess960 castling rules apply.
 
 [Project website](https://chess960v2.com/en) · [Standings by starting position](https://chess960v2.com/en/standings960?champ=1) · [Game archive](https://chess960v2.com/en/results/all?champ=1) · [Local setup](doc/setup.md)
