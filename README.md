@@ -4,7 +4,8 @@
 
 **What if White and Black could choose their starting positions independently?** In Chess960v2, each side has 960 ways to arrange its back rank. The bishops start on opposite-colored squares, and the king starts between the rooks. Pawns start on their usual squares, and Chess960 castling rules apply.
 
-[Project website](https://chess960v2.com/en) · [Standings by starting position](https://chess960v2.com/en/standings960?champ=1) · [Game archive](https://chess960v2.com/en/results/all?champ=1) · [Local setup](doc/setup.md)
+[Official rules](doc/rules.md) · [First championship methodology](doc/methodology.md) · [Local setup](doc/setup.md)<br>
+[Project website](https://chess960v2.com/en) · [Standings by starting position](https://chess960v2.com/en/standings960?champ=1) · [Game archive](https://chess960v2.com/en/results/all?champ=1)
 
 ## First championship
 
@@ -56,6 +57,8 @@ In [game #543746](https://chess960v2.com/en/results/game/543746), Black castled 
 | [server/game](server/game) | A Go program that runs UCI engines, generates PGN files, and updates standings and Elo ratings in Supabase. |
 | [server/web](server/web) | A Next.js website with standings, ratings, game replays, starting positions, and in-browser analysis. The site supports five languages. |
 | [supabase](supabase) | The database schema for a new Supabase project and an optional two-game demo. |
+| [doc/rules.md](doc/rules.md) | How to choose and record a starting position, castle and finish a game. |
+| [doc/methodology.md](doc/methodology.md) | Pairings, engine settings, scoring, corrections and archive verification. |
 | [doc/setup.md](doc/setup.md) | Instructions for configuring the environment, running both components, and verifying the results. |
 
 To run your own tournament, create a Supabase project and a game schedule. The [demo script](supabase/seed.sql) generates all 960 starting positions and schedules two games with colors reversed. You can browse the [first championship archive](https://chess960v2.com/en/results/all?champ=1) on the project website.

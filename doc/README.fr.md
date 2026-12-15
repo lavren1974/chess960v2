@@ -4,7 +4,8 @@
 
 **Et si chaque camp pouvait choisir sa position de départ indépendamment de l’autre ?** Dans Chess960v2, les Blancs et les Noirs ont chacun 960 façons de disposer leurs pièces sur leur rangée de départ. Les fous occupent des cases de couleurs opposées et le roi se trouve entre les deux tours. Les pions commencent sur leurs cases habituelles. Le roque suit les règles du Chess960.
 
-[Site du projet](https://chess960v2.com/fr) · [Classement par position de départ](https://chess960v2.com/fr/standings960?champ=1) · [Archives des parties](https://chess960v2.com/fr/results/all?champ=1) · [Installation locale (en anglais)](setup.md)
+[Règles officielles](rules.fr.md) · [Méthodologie du premier championnat](methodology.fr.md) · [Installation locale (en anglais)](setup.md)<br>
+[Site du projet](https://chess960v2.com/fr) · [Classement par position de départ](https://chess960v2.com/fr/standings960?champ=1) · [Archives des parties](https://chess960v2.com/fr/results/all?champ=1)
 
 ## Premier championnat
 
@@ -56,6 +57,8 @@ Dans la [partie n° 543746](https://chess960v2.com/fr/results/game/543746), le
 | [server/game](../server/game) | Un programme en Go qui lance les moteurs UCI, génère les fichiers PGN et met à jour le classement du tournoi et les scores Elo dans Supabase. |
 | [server/web](../server/web) | Un site Next.js en cinq langues pour consulter les classements, les scores Elo et les positions de départ, rejouer les parties et les analyser dans le navigateur. |
 | [supabase](../supabase) | Le schéma de base de données pour un nouveau projet Supabase et deux parties de démonstration facultatives. |
+| [doc/rules.fr.md](rules.fr.md) | Choix et notation de la position de départ, roque et fin de partie. |
+| [doc/methodology.fr.md](methodology.fr.md) | Appariements, réglages du moteur, classement, corrections et vérification des archives. |
 | [doc/setup.md](setup.md) | Un guide en anglais pour configurer l’environnement, lancer les deux composants et vérifier les résultats. |
 
 Pour organiser votre propre tournoi, créez un projet Supabase et établissez le calendrier des parties. Le [script de démonstration](../supabase/seed.sql) génère les 960 positions de départ et programme deux parties en inversant les couleurs pour la seconde. Les [archives du premier championnat](https://chess960v2.com/fr/results/all?champ=1) sont consultables sur le site du projet.

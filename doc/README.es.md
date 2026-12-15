@@ -4,7 +4,8 @@
 
 **¿Qué pasaría si las blancas y las negras pudieran elegir su posición inicial de forma independiente?** En Chess960v2, cada bando tiene 960 formas de colocar las piezas en su primera fila. Los alfiles ocupan casillas de distinto color y el rey se sitúa entre las dos torres. Los peones parten de sus casillas habituales. El enroque sigue las reglas del Chess960.
 
-[Sitio web del proyecto](https://chess960v2.com/es) · [Clasificación por posición inicial](https://chess960v2.com/es/standings960?champ=1) · [Archivo de partidas](https://chess960v2.com/es/results/all?champ=1) · [Instalación local (en inglés)](setup.md)
+[Reglas oficiales](rules.es.md) · [Metodología del primer campeonato](methodology.es.md) · [Instalación local (en inglés)](setup.md)<br>
+[Sitio web del proyecto](https://chess960v2.com/es) · [Clasificación por posición inicial](https://chess960v2.com/es/standings960?champ=1) · [Archivo de partidas](https://chess960v2.com/es/results/all?champ=1)
 
 ## Primer campeonato
 
@@ -56,6 +57,8 @@ En la [partida n.º 543746](https://chess960v2.com/es/results/game/543746), la
 | [server/game](../server/game) | Un programa en Go que ejecuta motores UCI, genera archivos PGN y actualiza la clasificación del torneo y las puntuaciones Elo en Supabase. |
 | [server/web](../server/web) | Un sitio web en Next.js con clasificaciones, puntuaciones Elo, reproducción de partidas, posiciones iniciales y análisis en el navegador. Está disponible en cinco idiomas. |
 | [supabase](../supabase) | El esquema de la base de datos para un nuevo proyecto de Supabase y una demostración opcional de dos partidas. |
+| [doc/rules.es.md](rules.es.md) | Elección y notación de la posición inicial, enroque y final de la partida. |
+| [doc/methodology.es.md](methodology.es.md) | Emparejamientos, ajustes del motor, puntuación, correcciones y verificación del archivo. |
 | [doc/setup.md](setup.md) | Una guía en inglés para configurar el entorno, iniciar ambos componentes y comprobar los resultados. |
 
 Para organizar tu propio torneo, crea un proyecto de Supabase y prepara un calendario de partidas. El [script de demostración](../supabase/seed.sql) genera las 960 posiciones iniciales y programa dos partidas con los colores invertidos en la segunda. Puedes consultar el [archivo del primer campeonato](https://chess960v2.com/es/results/all?champ=1) en el sitio web del proyecto.

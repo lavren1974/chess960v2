@@ -4,7 +4,8 @@
 
 **Was wäre, wenn Weiß und Schwarz ihre Startaufstellungen unabhängig voneinander wählen könnten?** Bei Chess960v2 hat jede Seite 960 Möglichkeiten, ihre Figuren auf der Grundreihe aufzustellen. Die Läufer stehen auf Feldern unterschiedlicher Farbe und der König steht zwischen den Türmen. Die Bauern beginnen auf den gewohnten Feldern. Für die Rochade gelten die Regeln von Chess960.
 
-[Projektwebsite](https://chess960v2.com/de) · [Tabelle nach Startaufstellung](https://chess960v2.com/de/standings960?champ=1) · [Partiearchiv](https://chess960v2.com/de/results/all?champ=1) · [Lokale Einrichtung (auf Englisch)](setup.md)
+[Offizielle Spielregeln](rules.de.md) · [Methodik der ersten Meisterschaft](methodology.de.md) · [Lokale Einrichtung (auf Englisch)](setup.md)<br>
+[Projektwebsite](https://chess960v2.com/de) · [Tabelle nach Startaufstellung](https://chess960v2.com/de/standings960?champ=1) · [Partiearchiv](https://chess960v2.com/de/results/all?champ=1)
 
 ## Erste Meisterschaft
 
@@ -56,6 +57,8 @@ In [Partie Nr. 543746](https://chess960v2.com/de/results/game/543746) rochierte 
 | [server/game](../server/game) | Ein Go-Programm, das UCI-Engines startet, PGN-Dateien erstellt und die Tabelle sowie die Elo-Wertungen in Supabase aktualisiert. |
 | [server/web](../server/web) | Eine Next.js-Website mit Tabellen, Wertungen, Partien zum Nachspielen, Startaufstellungen und Analyse im Browser. Die Website ist in fünf Sprachen verfügbar. |
 | [supabase](../supabase) | Das Datenbankschema für ein neues Supabase-Projekt und eine optionale Demo mit zwei Partien. |
+| [doc/rules.de.md](rules.de.md) | Wahl und Notation der Startaufstellung, Rochade und Partieende. |
+| [doc/methodology.de.md](methodology.de.md) | Spielplan, Engine-Einstellungen, Wertung, Korrekturen und Prüfung des Archivs. |
 | [doc/setup.md](setup.md) | Englische Anleitung zum Einrichten der Umgebung, zum Starten beider Komponenten und zur Überprüfung der Ergebnisse. |
 
 Für ein eigenes Turnier brauchst du ein Supabase-Projekt und einen Spielplan. Das [Demoskript](../supabase/seed.sql) erzeugt alle 960 Startaufstellungen und setzt zwei Partien mit vertauschten Farben an. Auf der Projektwebsite findest du das [Archiv der ersten Meisterschaft](https://chess960v2.com/de/results/all?champ=1).
