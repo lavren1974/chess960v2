@@ -1,5 +1,5 @@
--- Необязательный пример для пустой схемы. Все позиции вычисляются здесь.
--- Две партии в одном туре, без записей пользователей и готовых результатов.
+-- Optional demo for an empty schema. Generates all starting positions.
+-- Schedules two games in one round without adding user accounts or game results.
 BEGIN;
 
 DO $demo$
@@ -20,7 +20,7 @@ BEGIN
         RAISE EXCEPTION 'Demo requires empty sf_championships and sf_agents';
     END IF;
 
-    -- Номер Chess960v2 равен индексу Шарнагла плюс один.
+    -- The Chess960v2 position number is the Scharnagl index plus one.
     FOR n IN 0..959 LOOP
         back_rank := array_fill(''::text, ARRAY[8]);
         light := 2 + 2 * (n % 4);
@@ -33,7 +33,7 @@ BEGIN
         back_rank[queen] := 'Q';
         available := array_remove(available, queen);
 
-        -- Для двух коней существует десять пар полей из пяти свободных.
+        -- There are ten ways to place two knights on the five remaining squares.
         SELECT i, j INTO knight_a, knight_b
         FROM generate_series(1, 4) AS a(i)
         CROSS JOIN LATERAL generate_series(i + 1, 5) AS b(j)
@@ -55,7 +55,7 @@ BEGIN
     VALUES ('Chess960v2 Demo', 2)
     RETURNING id INTO tournament;
 
-    -- № 386 и № 737 по очереди играют белыми.
+    -- Positions #386 and #737 each play one game as White.
     INSERT INTO public.sf_matches (championship_id, round, player_white, player_black)
     VALUES (tournament, 1, 1386, 2737),
            (tournament, 1, 1737, 2386);

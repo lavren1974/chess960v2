@@ -1,36 +1,36 @@
-# Локальный запуск Chess960v2
+# Run Chess960v2 locally
 
-[К описанию проекта](../README.md) · [Схема и данные для пробы](../supabase/README.md)
+[Project overview](../README.md) · [Database schema and demo data](../supabase/README.md)
 
-## 1. Выберите режим
+## 1. Choose how to run Chess960v2
 
-Для одной партии без базы выполните [пример из README](../README.md#попробуйте-сыграть-две-расстановки-друг-против-друга). Для просмотра своих результатов на сайте пройдите следующие шаги. Все пути в инструкции указаны от корня репозитория.
+To [run a single game](../README.md#run-a-single-game) without a database, follow the example in the README. To play a demo round and view the results on your own site, follow the steps below. All paths are relative to the repository root.
 
-| Компонент | Проверенное окружение |
+| Component | Tested environment |
 |---|---|
-| Игровая программа | Go 1.27, минимальная версия из `go.mod` — 1.26 |
-| Сайт | Node.js 26, pnpm 12.29.0, Next.js 16.5.1 |
-| Хранилище | Supabase с PostgreSQL, Auth и REST API |
+| Game runner | Go 1.27. The minimum version in `go.mod` is 1.26. |
+| Website | Node.js 26, pnpm 12.29.0, Next.js 16.5.1 |
+| Database and services | Supabase with PostgreSQL, Auth, and the REST API |
 
-## 2. Подготовьте Supabase
+## 2. Set up Supabase
 
-1. Создайте отдельный проект Supabase или запустите свой локальный экземпляр.
-2. Откройте SQL Editor и выполните [schema.sql](../supabase/schema.sql) целиком. Этот файл рассчитан на новый проект.
-3. Для пробного тура выполните [seed.sql](../supabase/seed.sql). Он создаст 1 920 участников, один чемпионат и две ожидающие партии.
-4. Узнайте адрес API, открытый ключ `anon` и серверный ключ `service_role` своего экземпляра. В примерах указан локальный адрес `http://127.0.0.1:54321`. Для Docker или облачного проекта подставьте свой адрес без суффикса `/rest/v1`.
+1. Create a new Supabase project or start a fresh local instance.
+2. Open the SQL Editor and run [schema.sql](../supabase/schema.sql) in full. Run it only once on a new project.
+3. For the demo round, run [seed.sql](../supabase/seed.sql). It creates 1,920 player entries, one championship, and two pending games.
+4. Get the API URL, public `anon` key, and private `service_role` key for your instance. The examples use `http://127.0.0.1:54321`. For a Docker or hosted deployment, use your instance's base URL without the `/rest/v1` suffix.
 
-Скопируйте шаблоны рядом с оригиналами и заполните значения.
+Copy each template to the indicated path and fill in the values.
 
-| Шаблон | Имя рабочей копии | Содержимое |
+| Template | Local file | Variables |
 |---|---|---|
-| [server/game/.env.example](../server/game/.env.example) | `server/game/.env` | `SUPABASE_URL` и `SUPABASE_SERVICE_ROLE_KEY` |
-| [server/web/.env.example](../server/web/.env.example) | `server/web/.env.local` | `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, `DEFAULT_CHAMPIONSHIP_ID` и `NEXT_PUBLIC_SITE_URL` |
+| [server/game/.env.example](../server/game/.env.example) | `server/game/.env` | `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` |
+| [server/web/.env.example](../server/web/.env.example) | `server/web/.env.local` | `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, `DEFAULT_CHAMPIONSHIP_ID`, and `NEXT_PUBLIC_SITE_URL` |
 
-Оба компонента должны обращаться к одному проекту. Серверный ключ оставьте только в `SUPABASE_SERVICE_ROLE_KEY`. Переменные с префиксом `NEXT_PUBLIC_` доступны браузеру. Если используете регистрацию, задайте в Supabase Auth адрес сайта `http://localhost:3003`.
+Point both components at the same Supabase project. Store the `service_role` key only in `SUPABASE_SERVICE_ROLE_KEY`. Variables prefixed with `NEXT_PUBLIC_` are visible to the browser. If you enable sign-ups, set the Site URL in Supabase Auth to `http://localhost:3003`.
 
-## 3. Запустите сайт
+## 3. Start the website
 
-В первом терминале из корня проекта выполните
+Open a terminal at the repository root and run these commands.
 
 ```sh
 cd server/web
@@ -38,13 +38,13 @@ pnpm install --frozen-lockfile --strict-peer-dependencies
 pnpm dev
 ```
 
-Откройте [русскую версию](http://localhost:3003/ru). При установке скрипт `postinstall` копирует JS и WASM из пакета `stockfish` в `public/stockfish/`. Если установка выполнялась без скриптов, запустите `pnpm run postinstall`. Для сборки Next.js потребуется доступ к шрифтам Google.
+Open the [English home page](http://localhost:3003/en). During installation, the `postinstall` script copies the JavaScript and WebAssembly files from the `stockfish` package to `public/stockfish/`. If you skipped installation scripts, run `pnpm run postinstall`. Next.js needs access to Google Fonts during the build.
 
-## 4. Запустите пробный тур
+## 4. Run the demo round
 
-В `server/game` сделайте локальную копию [config.sample.json](../server/game/config.sample.json) с именем `config.json`. Проверьте поле `engine`. Это имя программы из `PATH` или путь к установленному UCI-движку. В Windows можно записать путь через прямые косые черты, например `C:/Chess/stockfish.exe`.
+Copy [config.sample.json](../server/game/config.sample.json) to `server/game/config.json`. Set `engine` to the name of a UCI engine on your `PATH` or the path to its executable. On Windows, you can use forward slashes in the path, as in `C:/Chess/stockfish.exe`.
 
-В новом проекте первый чемпионат обычно получает номер 1. Сверьте его со значением `championship_id` в `config.json` и `DEFAULT_CHAMPIONSHIP_ID` у сайта. Во втором терминале из корня проекта выполните
+The first championship in a new project usually has ID 1. Make sure `championship_id` in `config.json` and `DEFAULT_CHAMPIONSHIP_ID` in `server/web/.env.local` both match the actual ID. Open a second terminal at the repository root and run the game runner twice.
 
 ```sh
 cd server/game
@@ -52,13 +52,13 @@ go run . -supabase
 go run . -supabase
 ```
 
-В примере `concurrent_matches` равен 1. За один запуск программа берёт одну ожидающую партию. Второй запуск меняет цвета благодаря второй записи в расписании. Если указать `concurrent_matches` больше 1, включится обработка тура с пересчётом коэффициента Бергера и экспортом таблицы в `rounds/`.
+The sample sets `concurrent_matches` to 1, so each run plays one pending game. The second game in the schedule reverses the colors. With `concurrent_matches` greater than 1, the runner processes games by round, recalculates Sonneborn–Berger scores, and exports the standings to `rounds/`.
 
-Откройте [результаты](http://localhost:3003/ru/results/all) и выберите партию. Проверьте переход к последнему ходу, разворот доски и анализ. [Контрольный SQL-запрос](../supabase/README.md#проверка-пробного-тура) покажет, записались ли результаты и история Эло.
+Open the [results page](http://localhost:3003/en/results/all) and select a game. Try jumping to the last move, flipping the board, and starting the analysis engine. Use the [verification query](../supabase/README.md#verify-the-demo-round) to check that Supabase recorded both games and their Elo history.
 
-## 5. Проверки перед сборкой
+## 5. Check and build both components
 
-Из `server/game` выполните
+Run the following commands from `server/game`.
 
 ```sh
 go test ./...
@@ -66,9 +66,9 @@ go vet ./...
 go build -o chess960v2 .
 ```
 
-В Windows для исполняемого файла используйте имя `chess960v2.exe`. Модуль `berger` подключён локально. Его можно проверить из `server/game/berger` командами `go test ./...` и `go vet ./...`.
+On Windows, use `chess960v2.exe` as the output filename. To check the local `berger` module separately, run `go test ./...` and `go vet ./...` from `server/game/berger`.
 
-Из `server/web` выполните
+Run the following commands from `server/web`. If `pnpm dev` is still running, stop it before starting the production server on port 3003.
 
 ```sh
 pnpm peers check
@@ -78,4 +78,4 @@ pnpm run build
 pnpm start
 ```
 
-Перед `pnpm start` освободите порт 3003, если на нём работает `pnpm dev`. При изменении публичных переменных пересоберите сайт.
+Rebuild the website whenever you change a `NEXT_PUBLIC_` variable.

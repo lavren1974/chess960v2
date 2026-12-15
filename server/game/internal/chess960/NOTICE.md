@@ -1,5 +1,7 @@
 # Chess960
 
-Встроенные пакеты шахматной логики и UCI основаны на [notnil/chess](https://github.com/notnil/chess) и форке `github.com/lavren1974/chess960` (v0.1.1, 526d394). Автор оригинала — Logan Spears, 2015. Сохранена [лицензия MIT](LICENSE).
+The bundled chess rules and UCI packages are based on [notnil/chess](https://github.com/notnil/chess) and its fork `github.com/lavren1974/chess960` (v0.1.1, commit `526d394`).
 
-Локальные изменения касаются в том числе рокировки в Chess960 и учёта начальных полей ладей. В каталоге `fixtures` находятся примеры для тестов разбора PGN и нотации.
+Copyright (c) 2015 Logan Spears. The original [MIT license](LICENSE) is included with the library.
+
+Local changes include updates to Chess960 castling and tracking each rook's original square. The `fixtures` directory contains test cases for PGN parsing and move notation.

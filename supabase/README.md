@@ -1,34 +1,47 @@
-# База данных Chess960v2
+# Chess960v2 database
 
-[К проекту](../README.md) · [Запуск игры и сайта](../doc/setup.md)
+[Project overview](../README.md) · [Local setup guide](../doc/setup.md)
 
-В новом проекте Supabase выполните [schema.sql](schema.sql). Для пробного тура затем выполните [seed.sql](seed.sql). Оба файла можно открыть в SQL Editor. В схеме нет пользовательских данных, паролей и результатов чемпионата.
+In a new Supabase project, open the SQL Editor and run [schema.sql](schema.sql). To try the demo round, run [seed.sql](seed.sql) next. The schema contains no user data, passwords, or championship results.
 
-Схема предполагает наличие `auth.users`, `auth.uid()` и ролей `anon`, `authenticated` и `service_role`. Их предоставляет Supabase. SQL создаёт объекты приложения в `public` за одну транзакцию. Для существующей базы с таблицами `sf_*` потребуется отдельная миграция.
+The schema relies on `auth.users`, `auth.uid()`, and the `anon`, `authenticated`, and `service_role` roles provided by Supabase. It creates the application objects in the `public` schema in a single transaction. If your database already contains `sf_*` tables, you will need a separate migration.
 
-## Таблицы
+## Tables
 
-| Имя | Что хранится |
+| Table | Data |
 |---|---|
-| `sf_championships` | Название, даты, статус и ожидаемое число партий чемпионата |
-| `sf_agents` | Номер расстановки, цвет, порядок фигур и текущий рейтинг |
-| `sf_matches` | Тур, участники, признак завершения, результат и PGN каждой партии |
-| `sf_standings` | Итоги участника в конкретном чемпионате, очки и коэффициент Бергера |
-| `sf_elo_history` | Рейтинг участника до и после каждой партии |
-| `sf_profiles` | Имя и предпочитаемый язык пользователя |
-| `sf_agent_favorites` | Личные избранные позиции пользователя |
+| `sf_championships` | Championship name, dates, status, and expected number of games |
+| `sf_agents` | Starting position number, color, back rank, and current Elo rating |
+| `sf_matches` | Round, players, completion status, result, and PGN for each game |
+| `sf_standings` | Each player's results, points, and Sonneborn–Berger score for a championship |
+| `sf_elo_history` | Each player's rating before and after each game |
+| `sf_profiles` | Each user's name and preferred language |
+| `sf_agent_favorites` | Each user's favorite starting positions |
 
-Для всех таблиц включены политики доступа к строкам (RLS). Турнирные данные открыты для чтения. Пользователь может читать и изменять свои настройки и управлять своим избранным. Программа записи партий и серверные операции сайта используют роль `service_role`. Если публикация `supabase_realtime` существует, схема подключает к ней `sf_matches`, `sf_standings` и `sf_agents`.
+All tables use row-level security (RLS). Anyone can read tournament data. Users can view and edit their own profiles and manage their own favorites. The game runner and server-side operations on the website use the `service_role` role.
 
-## Нумерация и расписание
+If the `supabase_realtime` publication exists, the schema adds `sf_matches`, `sf_standings`, and `sf_agents` to it.
 
-Каждая из 960 расстановок представлена дважды. Для номера `n` от 1 до 960 белым соответствует `id = 1000 + n`, чёрным — `id = 2000 + n`. Поле `mini_fen` содержит восемь букв от вертикали a до h. Например, у классической расстановки № 519 идентификаторы 1519 и 2519, а записи фигур — `RNBQKBNR` и `rnbqkbnr`.
+## Position numbers and scheduling
 
-Пример вычисляет все расстановки по нумерации Шарнагла со сдвигом на единицу. Затем создаёт тур для № 386 и № 737 со сменой цвета. Повторный запуск остановится, если уже есть участники или чемпионат.
+Chess960v2 numbers each position by adding one to its Scharnagl index. Each of the 960 starting positions has two entries in `sf_agents`, one for each color. For position `n` from 1 to 960, White has `id = 1000 + n` and Black has `id = 2000 + n`.
 
-Чтобы задать другое расписание, создайте запись в `sf_championships` и заполните `sf_matches`. Каждая строка должна указывать `championship_id`, `round`, `player_white` и `player_black`. Новая партия ожидает запуска с `status = false`. Задайте в конфигурации программы соответствующий номер чемпионата и диапазон туров. Для повторения формата первого сезона понадобится 960 туров по 960 партий с уникальными парами белых и чёрных.
+The `mini_fen` field stores the eight back-rank pieces from the a-file to the h-file. For example, the standard chess position is #519.
 
-## Проверка пробного тура
+| Color | `id` | `mini_fen` |
+|---|---:|---|
+| White | 1519 | `RNBQKBNR` |
+| Black | 2519 | `rnbqkbnr` |
+
+The demo script generates every starting position and schedules two games between #386 and #737, one with each position as White. The script stops if `sf_agents` or `sf_championships` already contains any rows.
+
+To create your own schedule, insert a row into `sf_championships` and add one row per game to `sf_matches`. Set `championship_id`, `round`, `player_white`, and `player_black` for each game. A pending game has `status = false`. Set the championship ID and round range in the game runner's configuration to match your schedule.
+
+To reproduce the first championship format, schedule 960 rounds of 960 games each. Each ordered pair of White and Black starting positions must occur exactly once.
+
+## Verify the demo round
+
+Run this query in the SQL Editor after seeding the database and after each game.
 
 ```sql
 SELECT c.id, c.name,
@@ -42,10 +55,10 @@ GROUP BY c.id, c.name
 ORDER BY c.id;
 ```
 
-| Состояние | scheduled | completed | elo_rows |
+| Stage | scheduled | completed | elo_rows |
 |---|---:|---:|---:|
-| После `seed.sql` | 2 | 0 | 0 |
-| После первой партии | 2 | 1 | 2 |
-| После двух партий | 2 | 2 | 4 |
+| After running `seed.sql` | 2 | 0 | 0 |
+| After the first game | 2 | 1 | 2 |
+| After both games | 2 | 2 | 4 |
 
-Завершение партии меняет `sf_matches.status`. Статус чемпионата и дату его завершения организатор задаёт отдельно.
+When a game ends, the runner updates `sf_matches.status`. The organizer sets the championship status and end time separately.
